@@ -30,7 +30,8 @@
   "EMSR926_AOI01_20260918T0458_124",
   "EMSR926_AOI01_20260918T1611_131",
   "EMSR926_AOI01_20260919T0450_051",
-  "EMSR926_AOI01_20260919T1603_058"
+  "EMSR926_AOI01_20260919T1603_058",
+  "EMSR926_AOI01_20260920T0442_153"
  ],
  "blind_floods": true,
  "complete": [
@@ -39,9 +40,7 @@
   "EMSR773"
  ],
  "empty": [],
- "failures": {
-  "EMSR926_AOI01_20260920T0442_153": 2
- },
+ "failures": {},
  "last_code": 940,
  "maps": [
   {
@@ -1401,10 +1400,52 @@
    ],
    "tiles": 6,
    "valid_km2": 347.9168
+  },
+  {
+   "aoi": 2,
+   "aoi_name": "Dobele",
+   "bbox": [
+    22.7795,
+    56.532779,
+    23.988768,
+    56.733778
+   ],
+   "code": "EMSR926",
+   "delay_hours": 2725.6,
+   "event_date": "2026-08-21",
+   "files": [
+    "maps/EMSR926_AOI02_20260824T1619_029/t00_00/flood.geojson",
+    "maps/EMSR926_AOI02_20260824T1619_029/t01_00/flood.geojson"
+   ],
+   "flood_km2": 0.2357,
+   "id": "EMSR926_AOI02_20260824T1619_029",
+   "kind": "live",
+   "mapped_at": "2026-12-16T05:56:23.108325+00:00",
+   "name": "Flood in Latvia and Lithuania",
+   "orbit": 29,
+   "orbit_state": "ascending",
+   "pass_time": "2026-08-24T16:19:58.176565+00:00",
+   "skipped_tiles": 12,
+   "tile_bboxes": [
+    [
+     22.7795,
+     56.583778,
+     22.979499999999998,
+     56.733778
+    ],
+    [
+     22.7795,
+     56.532779,
+     22.979499999999998,
+     56.583778
+    ]
+   ],
+   "tiles": 2,
+   "valid_km2": 72.2896
   }
  ],
  "pending_codes": {},
- "updated_at": "2026-12-15T10:04:06.322698+00:00",
+ "updated_at": "2026-12-16T05:56:23.108325+00:00",
  "watching": {
   "EMSR926": "2026-08-21",
   "EMSR927": "2026-08-25",
