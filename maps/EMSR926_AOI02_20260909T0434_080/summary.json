@@ -1,0 +1,90 @@
+{
+  "bbox": [
+    22.7795,
+    56.532779,
+    23.988768,
+    56.733778
+  ],
+  "date": "2026-09-09",
+  "name": "EMSR926_AOI02_20260909T0434_080",
+  "run": "runs/v12/final/all/all/row21_fusion_context_seasonal/seed42",
+  "skipped": {
+    "t00_00": "dropped: EMSR926_AOI02_20260909T0434_080_t00_00: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t00_01": "dropped: EMSR926_AOI02_20260909T0434_080_t00_01: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t00_02": "dropped: EMSR926_AOI02_20260909T0434_080_t00_02: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t00_03": "dropped: EMSR926_AOI02_20260909T0434_080_t00_03: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t01_00": "dropped: EMSR926_AOI02_20260909T0434_080_t01_00: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t01_01": "dropped: EMSR926_AOI02_20260909T0434_080_t01_01: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t01_02": "dropped: EMSR926_AOI02_20260909T0434_080_t01_02: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc",
+    "t01_03": "dropped: EMSR926_AOI02_20260909T0434_080_t01_03: no Sentinel-1 IW VV+VH scene on relative orbit 80 between 2026-09-09 and 2026-09-09 in sentinel-1-rtc"
+  },
+  "tau": 0.25,
+  "tiles": {
+    "t00_04": {
+      "bbox": [
+        23.5795,
+        56.583778,
+        23.7795,
+        56.733778
+      ],
+      "flood_km2": 0.0654,
+      "pass_time": "2026-09-09T04:34:34.880036+00:00",
+      "valid_km2": 12.9784
+    },
+    "t00_05": {
+      "bbox": [
+        23.7795,
+        56.583778,
+        23.979499999999998,
+        56.733778
+      ],
+      "flood_km2": 1.0899,
+      "pass_time": "2026-09-09T04:34:34.880036+00:00",
+      "valid_km2": 217.8406
+    },
+    "t00_06": {
+      "bbox": [
+        23.979499999999998,
+        56.583778,
+        23.988768,
+        56.733778
+      ],
+      "flood_km2": 0.902,
+      "pass_time": "2026-09-09T04:34:34.880036+00:00",
+      "valid_km2": 21.8973
+    },
+    "t01_04": {
+      "bbox": [
+        23.5795,
+        56.532779,
+        23.7795,
+        56.583778
+      ],
+      "flood_km2": 0.0301,
+      "pass_time": "2026-09-09T04:34:34.880036+00:00",
+      "valid_km2": 13.7781
+    },
+    "t01_05": {
+      "bbox": [
+        23.7795,
+        56.532779,
+        23.979499999999998,
+        56.583778
+      ],
+      "flood_km2": 0.3363,
+      "pass_time": "2026-09-09T04:34:34.880036+00:00",
+      "valid_km2": 77.6758
+    },
+    "t01_06": {
+      "bbox": [
+        23.979499999999998,
+        56.532779,
+        23.988768,
+        56.583778
+      ],
+      "flood_km2": 3.1983,
+      "pass_time": "2026-09-09T04:34:34.880036+00:00",
+      "valid_km2": 4.682
+    }
+  }
+}
