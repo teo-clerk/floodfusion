@@ -1,0 +1,207 @@
+{
+ "note": "Protocol v1.3's verdicts use seed 42 only. Other seeds and all intervals are descriptive.",
+ "r2_over_r1": {
+  "seed42": {
+   "lower": 0.421,
+   "upper": 0.423,
+   "gain": 0.002,
+   "better": 26,
+   "n": 38,
+   "meets_rule": false,
+   "ci95_activations": [
+    0.0,
+    0.005
+   ],
+   "ci95_clusters": [
+    0.001,
+    0.004
+   ]
+  },
+  "seed43": {
+   "lower": 0.427,
+   "upper": 0.441,
+   "gain": 0.014,
+   "better": 31,
+   "n": 38,
+   "meets_rule": true,
+   "ci95_activations": [
+    0.01,
+    0.018
+   ],
+   "ci95_clusters": [
+    0.01,
+    0.018
+   ]
+  },
+  "seed44": {
+   "lower": 0.408,
+   "upper": 0.418,
+   "gain": 0.011,
+   "better": 34,
+   "n": 38,
+   "meets_rule": true,
+   "ci95_activations": [
+    0.007,
+    0.014
+   ],
+   "ci95_clusters": [
+    0.008,
+    0.013
+   ]
+  },
+  "mean_of_seeds": {
+   "lower": 0.418,
+   "upper": 0.427,
+   "gain": 0.009,
+   "better": 33,
+   "n": 38,
+   "meets_rule": true,
+   "ci95_activations": [
+    0.006,
+    0.012
+   ],
+   "ci95_clusters": [
+    0.007,
+    0.011
+   ]
+  }
+ },
+ "r3_over_r1": {
+  "seed42": {
+   "lower": 0.421,
+   "upper": 0.38,
+   "gain": -0.041,
+   "better": 15,
+   "n": 38,
+   "meets_rule": false,
+   "ci95_activations": [
+    -0.077,
+    -0.008
+   ],
+   "ci95_clusters": [
+    -0.074,
+    -0.005
+   ]
+  }
+ },
+ "iou_threshold_post_hoc": {
+  "seed42": {
+   "hindsight_threshold": 0.577,
+   "hindsight_macro_iou": 0.448,
+   "crossfit_thresholds": {
+    "fold0": 0.577,
+    "fold1": 0.596,
+    "fold2": 0.558,
+    "fold3": 0.596,
+    "fold4": 0.577
+   },
+   "crossfit_over_r1": {
+    "lower": 0.421,
+    "upper": 0.447,
+    "gain": 0.027,
+    "better": 28,
+    "n": 38,
+    "meets_rule": true,
+    "ci95_activations": [
+     0.014,
+     0.041
+    ],
+    "ci95_clusters": [
+     0.015,
+     0.039
+    ]
+   }
+  },
+  "seed43": {
+   "hindsight_threshold": 0.577,
+   "hindsight_macro_iou": 0.456,
+   "crossfit_thresholds": {
+    "fold0": 0.577,
+    "fold1": 0.577,
+    "fold2": 0.577,
+    "fold3": 0.596,
+    "fold4": 0.596
+   },
+   "crossfit_over_r1": {
+    "lower": 0.427,
+    "upper": 0.456,
+    "gain": 0.029,
+    "better": 28,
+    "n": 38,
+    "meets_rule": true,
+    "ci95_activations": [
+     0.015,
+     0.043
+    ],
+    "ci95_clusters": [
+     0.015,
+     0.043
+    ]
+   }
+  },
+  "seed44": {
+   "hindsight_threshold": 0.558,
+   "hindsight_macro_iou": 0.44,
+   "crossfit_thresholds": {
+    "fold0": 0.558,
+    "fold1": 0.596,
+    "fold2": 0.558,
+    "fold3": 0.558,
+    "fold4": 0.558
+   },
+   "crossfit_over_r1": {
+    "lower": 0.408,
+    "upper": 0.437,
+    "gain": 0.029,
+    "better": 29,
+    "n": 38,
+    "meets_rule": true,
+    "ci95_activations": [
+     0.015,
+     0.044
+    ],
+    "ci95_clusters": [
+     0.015,
+     0.042
+    ]
+   }
+  },
+  "mean_of_seeds": {
+   "lower": 0.418,
+   "upper": 0.447,
+   "gain": 0.028,
+   "better": 29,
+   "n": 38,
+   "meets_rule": true,
+   "ci95_activations": [
+    0.016,
+    0.041
+   ],
+   "ci95_clusters": [
+    0.017,
+    0.04
+   ]
+  }
+ },
+ "threshold_free": {
+  "r1_seed42": {
+   "ap": 0.606,
+   "oracle_iou": 0.468
+  },
+  "r3_seed42": {
+   "ap": 0.573,
+   "oracle_iou": 0.457
+  },
+  "r1_seed43": {
+   "ap": 0.6,
+   "oracle_iou": 0.473
+  },
+  "r1_seed44": {
+   "ap": 0.589,
+   "oracle_iou": 0.464
+  }
+ },
+ "r3_seeds_available": [
+  42
+ ]
+}
