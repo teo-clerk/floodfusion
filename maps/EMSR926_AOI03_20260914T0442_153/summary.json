@@ -1,0 +1,48 @@
+{
+  "bbox": [
+    20.995762,
+    56.237799,
+    21.652313,
+    56.607957
+  ],
+  "date": "2026-09-14",
+  "name": "EMSR926_AOI03_20260914T0442_153",
+  "run": "runs/v12/final/all/all/row21_fusion_context_seasonal/seed42",
+  "skipped": {
+    "t00_00": "dropped: EMSR926_AOI03_20260914T0442_153_t00_00: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t00_01": "dropped: EMSR926_AOI03_20260914T0442_153_t00_01: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t00_02": "dropped: EMSR926_AOI03_20260914T0442_153_t00_02: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t00_03": "dropped: EMSR926_AOI03_20260914T0442_153_t00_03: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t01_00": "dropped: EMSR926_AOI03_20260914T0442_153_t01_00: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t01_01": "dropped: EMSR926_AOI03_20260914T0442_153_t01_01: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t01_02": "dropped: EMSR926_AOI03_20260914T0442_153_t01_02: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t02_00": "dropped: EMSR926_AOI03_20260914T0442_153_t02_00: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t02_01": "dropped: EMSR926_AOI03_20260914T0442_153_t02_01: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc",
+    "t02_02": "dropped: EMSR926_AOI03_20260914T0442_153_t02_02: no Sentinel-1 IW VV+VH scene on relative orbit 153 between 2026-09-14 and 2026-09-14 in sentinel-1-rtc"
+  },
+  "tau": 0.25,
+  "tiles": {
+    "t01_03": {
+      "bbox": [
+        21.595762,
+        56.307957,
+        21.652313,
+        56.457957
+      ],
+      "flood_km2": 0.1547,
+      "pass_time": "2026-09-14T04:42:38.688420+00:00",
+      "valid_km2": 15.9801
+    },
+    "t02_03": {
+      "bbox": [
+        21.595762,
+        56.237799,
+        21.652313,
+        56.307957
+      ],
+      "flood_km2": 0.161,
+      "pass_time": "2026-09-14T04:42:38.688420+00:00",
+      "valid_km2": 20.5452
+    }
+  }
+}
