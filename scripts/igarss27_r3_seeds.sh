@@ -15,36 +15,34 @@ fi
 PY="${PY:-../01_FLOOD_SAR_OPTICAL_FUSION/.venv/bin/python}"
 export PYTHONPATH=src PYTHONUNBUFFERED=1
 STATE="${STATE:-$HOME/.local/state/igarss27-r3}"
-MAX_LOAD="${MAX_LOAD:-8}"
+MAX_LOAD="${MAX_LOAD:-14}"
 mkdir -p "$STATE"
 say() { echo "$(date '+%F %T') $*" | tee -a "$STATE/status.log"; }
 trap 'code=$?; [ $code -eq 0 ] || say "FAILED (exit $code)"' EXIT
 
-quiet() {   # SSD readable, on mains power, no browser tests, no Terra Incerta agent at work, low load
+# The laptop leaves on 28 December 2026, so the wait is short: a job needs a readable SSD, mains power, no browser tests
+# running and a 1-minute load under MAX_LOAD (of 22 threads), three times in a row, 20 s apart. Training itself runs at
+# low CPU and disk priority, so other work on the laptop goes first.
+quiet() {
   [ -r data/pool_v13/chips/cv/folds.json ] || { why="SSD not readable"; return 1; }
   [ "$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -1)" != 0 ] || { why="on battery"; return 1; }
-  ! pgrep -f 'playwright(/cli.js)? test|\.bin/playwright test' >/dev/null || { why="browser tests running"; return 1; }
-  ! timeout 10 hc ls 2>/dev/null | python3 -c '
-import json, sys
-busy = [t for t in json.load(sys.stdin)["terminals"]
-        if "08_INTERACTIVE_EARTH_OBSERVATORY" in t.get("cwd", "") and t.get("status") == "working"]
-sys.exit(0 if busy else 1)' 2>/dev/null || { why="Terra Incerta agent working"; return 1; }
-  awk -v m="$MAX_LOAD" '{exit !($1 < m && $2 < m)}' /proc/loadavg || { why="load $(cut -d' ' -f1,2 /proc/loadavg)"; return 1; }
+  ! pgrep -f '\.bin/playwright test' >/dev/null || { why="browser tests running"; return 1; }
+  awk -v m="$MAX_LOAD" '{exit !($1 < m)}' /proc/loadavg || { why="load $(cut -d' ' -f1 /proc/loadavg)"; return 1; }
 }
-wait_quiet() {   # three quiet minutes in a row
+wait_quiet() {
   local ok=0 last="" why=""
   while [ $ok -lt 3 ]; do
     if quiet; then ok=$((ok + 1)); else
       ok=0; [ "${why%% *}" = "$last" ] || say "waiting: $why"; last="${why%% *}"
     fi
-    [ $ok -ge 3 ] || sleep 60
+    [ $ok -ge 3 ] || sleep 20
   done
 }
 exec 9>/tmp/floodfusion-gpu.lock
 job() {
   local name="$1"; shift
   wait_quiet; flock 9; say "start $name"
-  nice -n 10 ionice -c 2 -n 7 "$PY" scripts/igarss27_r3.py "$@" 9>&-
+  nice -n 15 ionice -c 2 -n 7 "$PY" scripts/igarss27_r3.py "$@" 9>&-
   flock -u 9; say "done  $name"
 }
 for seed in "$@"; do
