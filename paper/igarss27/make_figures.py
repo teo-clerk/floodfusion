@@ -30,7 +30,8 @@ from scipy import stats  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports"
 OUT = Path(__file__).resolve().parent / "figures"
-DPI = 300
+DPI = 300                   # the preprint's figures, kept as it printed them
+DPI_IGARSS = 600            # this paper's: over 300 ppi once cropped and scaled to the column
 COLUMN_IN = 3.45            # IEEE two-column width
 BLUE, GREY = "#0072B2", "0.45"
 
@@ -63,7 +64,8 @@ def ceiling_stats(pairs: dict[str, tuple[float, float]]) -> dict[str, Any]:
             "macro_model": round(float(y.mean()), 3), "activations": sorted(pairs)}
 
 
-def fig_ceiling(out: Path, stem: str = "ceiling_scatter", model: str = "v1.2 IoU") -> dict[str, Any]:
+def fig_ceiling(out: Path, stem: str = "ceiling_scatter", model: str = "v1.2 IoU",
+                dpi: int = DPI) -> dict[str, Any]:
     """Figure 1. The IGARSS paper never says "v1.2", so it takes its own copy with another y label."""
     pairs = ceiling_pairs()
     summary = ceiling_stats(pairs)
@@ -77,7 +79,7 @@ def fig_ceiling(out: Path, stem: str = "ceiling_scatter", model: str = "v1.2 IoU
             f"model below: {summary['model_below_ceiling']} of {summary['n']}", ha="left", va="top", fontsize=6.5)
     ax.set_aspect("equal")
     fig.savefig(out / f"{stem}.pdf", bbox_inches="tight")
-    fig.savefig(out / f"{stem}.png", dpi=DPI, bbox_inches="tight")
+    fig.savefig(out / f"{stem}.png", dpi=dpi, bbox_inches="tight")
     plt.close(fig)
     (out / f"{stem}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     return summary
@@ -178,7 +180,7 @@ def fig_ladder_seeds(out: Path) -> dict[str, Any]:
             f"macro {summary['macro_r1']:.3f} $\\to$ {summary['macro_r3']:.3f}\n"
             f"R3 better: {summary['r3_better_on_mean']} of {summary['n']}", ha="left", va="top", fontsize=6.5)
     ax.set_aspect("equal")
-    fig.savefig(out / "ladder_r3_seeds.png", dpi=DPI, bbox_inches="tight")
+    fig.savefig(out / "ladder_r3_seeds.png", dpi=DPI_IGARSS, bbox_inches="tight")
     plt.close(fig)
     (out / "ladder_r3_seeds.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     return summary
@@ -187,8 +189,8 @@ def fig_ladder_seeds(out: Path) -> dict[str, Any]:
 def main() -> None:
     _style()
     OUT.mkdir(parents=True, exist_ok=True)
-    for summary in (fig_ceiling(OUT), fig_ceiling(OUT, "ceiling_scatter_igarss", "Our model's IoU"), fig_ladder(OUT),
-                    fig_ladder_seeds(OUT)):
+    for summary in (fig_ceiling(OUT), fig_ceiling(OUT, "ceiling_scatter_igarss", "Our model's IoU", DPI_IGARSS),
+                    fig_ladder(OUT), fig_ladder_seeds(OUT)):
         print(json.dumps({k: v for k, v in summary.items() if k != "activations"}))  # noqa: T201 - the numbers plotted
 
 

@@ -1,4 +1,34 @@
-# Paper check, 2026-12-26
+# Paper check
+
+## Final audit, 2026-12-26 (submission copy)
+
+**Verdict: READY for the author's last read.** No `\todo` is open and `\reviewfalse` is set. The sections below this one
+are the earlier audit of the same day; where they differ, this one holds.
+
+- **Numbers.** `seed_check.py` was rerun: `seed_check.json` is unchanged, byte for byte. A second, separate script compared
+  all 16 rows of Table II, all 6 of Table I and the numbers derived from them with their sources: 31 checks, 31 pass. The
+  other rows of the table below (protocol, data and ledger facts) were spot-checked in their reports, not all repeated.
+- **One number changed.** Section IV-B said the post hoc IoU threshold lies "near 0.57". Its 15 cuts (5 folds, 3 seeds)
+  have mean and median 0.577, so it now says "near 0.58"; the range, 0.56 to 0.60, was right. Row 34 below had passed the
+  old wording by mistake. No result depends on it.
+- **One claim changed.** "Reports ... are public" was not true of R3's seeds 43 and 44 or of the post hoc analysis: origin
+  has neither. The paper now says they are not yet released, and that the public weights are our model's.
+- **Blind test.** No sweep ran after 2026-11-23, so the counts stand. The ledger on `blind/v1.2` has 7 rows, the last of
+  2026-11-23T13:11Z; the local branch and origin (asked live) are both at `da00c49`; nothing in `data/prospective` is newer.
+- **Format.** 5 pages, A4: the text, both tables, both figures and the Acknowledgment end on page 4; references run from
+  page 4 to page 5. The official site says "The page limit is 4 pages, excluding references" (read 2026-12-26). In the
+  last TeX pass: no overfull box, no undefined reference or citation. All fonts are embedded. No tag or TODO in the text.
+- **Figures.** Drawn again at 600 dpi (they were about 250 ppi at print size, now about 490); the plotted data and the
+  two JSON files are unchanged. Every figure and table is cited in the text.
+- **References.** 16 cited, 16 listed; 15 matched online today: 8 by DOI (Crossref, DataCite), 3 on arXiv, Kuro Siwo
+  (OpenAlex), Guo 2017 (PMLR), the preprint's DOI (right title and author) and the CEMS page (it answers). **Holm 1979 is
+  not checked online:** Crossref's search did not return it.
+- **Cross-review by another model: not done on this version.** `agy` is signed out on this laptop; its one headless try
+  ended in "Authentication required" and, by instruction, was not repeated. Gemini did read the earlier draft (below).
+
+---
+
+# Earlier audit, 2026-12-26 (draft)
 
 Audit of `main.tex` with R3's three seeds, by the `paper-check` skill. Branch `paper/igarss27`, on top of `2fbcc4b`.
 
@@ -85,7 +115,7 @@ Each row was read again from its source by a script. The sources are committed f
 | 31 | Table II | seed 42 equals the committed ladder | reports/v13_ladder.md | 0.421, 0.423, 0.380; 26 and 15 of 38 | PASS |
 | 32 | IV-B | R2 gains 0.002, 0.014, 0.011; mean 0.009 | seed_check.json r2_over_r1 | 0.002, 0.014, 0.011, 0.009 | PASS |
 | 33 | IV-B | R2 meets the rule with 43 and 44, not 42 | seed_check.json r2_over_r1.meets_rule | [False, True, True] | PASS |
-| 34 | IV-B | IoU threshold 0.56 to 0.60, near 0.57 | seed_check.json crossfit_thresholds | 0.558 to 0.596, mean 0.577 | PASS |
+| 34 | IV-B | IoU threshold 0.56 to 0.60, near 0.57 | seed_check.json crossfit_thresholds | 0.558 to 0.596, mean 0.577 | FIXED: now "near 0.58" |
 | 35 | IV-B | gains 0.027 to 0.029, mean 0.028, about half of the gap | seed_check.json; derived | 0.028/0.050 = 0.56 | PASS |
 | 36 | IV-B | remaining 0.02 | derived 0.468-0.447 | 0.021 | PASS |
 | 37 | Abstract | R3: 0.026 on average (0.418 to 0.392), 0.016 to 0.041 per seed | seed_check.json r3_over_r1 | -0.026, 0.418 to 0.392; -0.041, -0.022, -0.016, -0.026 | PASS |
