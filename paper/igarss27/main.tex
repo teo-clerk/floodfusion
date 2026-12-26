@@ -14,8 +14,7 @@
 \usepackage[numbers,compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={How Close Is Sentinel-1 Flood Segmentation to Its Reference? Labels, Threshold and the Self-Agreement of
-    Copernicus Emergency Maps},
+  pdftitle={How Close Is Sentinel-1 Flood Mapping to Its Copernicus Reference?},
   pdfauthor={Teo Clerici Jurado},
   pdfkeywords={Flood mapping, Sentinel-1, SAR, Copernicus EMS, reference data, evaluation, preregistration}}
 \newcommand{\tstar}{\ensuremath{\tau^{*}}}
@@ -33,8 +32,7 @@
 
 \begin{document}
 
-\title{\uppercase{How Close Is Sentinel-1 Flood Segmentation to Its Reference? Labels, Threshold and the
-Self-Agreement of Copernicus Emergency Maps}}
+\title{\uppercase{How Close Is Sentinel-1 Flood Mapping to Its Copernicus Reference?}}
 
 \author{\IEEEauthorblockN{Teo Clerici Jurado}
 \IEEEauthorblockA{\textit{BSc programme in AI \& Data Science, H-FARM College}\\
@@ -45,20 +43,25 @@ clerici.teo5@gmail.com}}
 \maketitle
 
 \begin{abstract}
-Flood segmentation from Sentinel-1 is usually scored on benchmark chips, while emergency services work with the
-rapid-mapping delineations of the Copernicus Emergency Management Service (CEMS). We score models, without training on
-these events, against the CEMS delineations of 38 flood activations of 2023--26 drawn on radar satellites, and ask what
-limits the agreement. The training data matter most: one network reaches 0.407 macro IoU when trained on radar-drawn
-flood labels and 0.266 when trained on Sen1Floods11. Our best model reaches 0.417 at a threshold set by a stated cost
-ratio, and 0.468 at each flood's best threshold in hindsight. Refitting that cost on other floods recovers little of
-the 0.05; a threshold fitted for IoU instead, in a post hoc analysis, recovers about half. The reference has limits
-too: two CEMS delineations of the same area, 6--24\,h apart, agree at 0.520 over 34 activations. Fine-tuning on CEMS labels helped in none
-of three training seeds: it lost 0.016 to 0.041 by seed and 0.026 on average (0.418 to 0.392), with an interval that
-includes zero, and a rule fixed in advance for one seed adopted no new model. These results are exploratory; the frozen models are under a
-preregistered, sealed blind test on new floods.
-% src: reports/v12_cems_rebuilt.md (0.407, 0.266, 0.417, 0.468); seed_check.json (0.009 and 0.028 of 0.050;
-% src: r3_over_r1: mean 0.418, 0.392, -0.026; seeds -0.041, -0.022, -0.016);
-% src: reports/reference_ceiling.md (0.520, 34; every pair 6-24 h apart)
+A SAR--optical fusion network that scores 0.608 IoU in leave-one-event-out cross-validation on Sen1Floods11 scores only
+0.266 against the flood maps of the Copernicus Emergency Management Service (CEMS). We ask what limits this agreement,
+on 38 CEMS activations of 2023--26 drawn on non-Sentinel radar satellites, with models not trained on them. Training
+data
+matter most: trained on radar-drawn flood labels instead, the same network scores 0.407. Our best model scores 0.417, an
+adapted TerraMind 0.405, and Copernicus's Global Flood Monitoring product 0.321 on the 34 activations it covers. The
+reference is itself uncertain: consecutive CEMS delineations of the same area, 6--24\,h apart, agree at 0.520 over 34
+activations, to our knowledge the first measurement of this agreement. The threshold also matters: ours follows from a
+cost
+ratio, while each flood's best threshold in hindsight would give 0.468. Refitting that cost on other floods recovers
+little of the gap; fitting for IoU, post hoc, recovers about half. Fine-tuning on CEMS labels helped in none of three
+training seeds (mean change $-0.026$, interval including zero). These results are exploratory, on a benchmark seen
+during development; the frozen models face a preregistered, sealed blind test on new floods.
+% src: reports/v11_sen1floods11_table.md (row 9, leave-one-event-out: 0.608; 10 events, seeds 42-44);
+% src: reports/v12_cems_rebuilt.md (0.266, 0.407, 0.417, 0.405, 0.468; K = 38; GFM 0.321, K = 34);
+% src: reports/protocol_v1_1.md 2.3 (every source image is non-Sentinel);
+% src: reports/reference_ceiling.md (0.520, 34; every pair 6-24 h apart);
+% src: seed_check.json (R2 +0.009 and the post hoc IoU threshold +0.028, of 0.050; r3_over_r1 mean -0.026
+% src: [-0.055, +0.000], upper end +0.0003 unrounded; seeds -0.041, -0.022, -0.016)
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -72,17 +75,45 @@ three~\cite{salamon2021gfm,krullikowski2023gfm}. Deep segmentation models are us
 Sen1Floods11~\cite{bonafilia2020sen1floods11}, and more recently on Kuro Siwo~\cite{bountos2024kurosiwo} or through
 geospatial foundation models such as TerraMind~\cite{jakubik2025terramind}. An analyst in an emergency, however,
 works with CEMS rapid mapping~\cite{cems2026rapidmapping}: delineations drawn under time pressure by
-photo-interpreters on whatever images are available, often radar. How well do models agree with that reference, and
+photo-interpreters on whatever images are available, often radar (Fig.~\ref{fig:strip}). How well do models agree with
+that reference, and
 what limits the agreement?
 
 We separate three candidate limits: the \emph{training data}, the \emph{decision threshold} and the
-\emph{reference itself}. Our contributions are:
-(i)~a benchmark on 38 radar-drawn CEMS activations that the models we compare were not trained on;
-(ii)~to our knowledge, the first measurement of how well two CEMS delineations of the same flood agree;
-(iii)~an adaptation ladder, first recalibration and then fine-tuning on CEMS labels, with an adoption rule fixed
-before any of its results; and
-(iv)~open models frozen for a preregistered~\cite{nosek2018prereg}, sealed blind test on later floods.
-An extended, non-peer-reviewed preprint gives the full protocol and all tables~\cite{clerici2026floodfusion}.
+\emph{reference itself}. Our extended, non-peer-reviewed
+preprint~\cite{clerici2026floodfusion} gives the full protocol and all tables. It introduced the benchmark of 38
+radar-drawn CEMS activations; to our knowledge the first measurement of how well two CEMS delineations of the same flood
+agree; an adaptation ladder (a refitted threshold, then fine-tuning on CEMS labels) with an adoption rule fixed before
+any
+of its results; and the blind test. It fine-tuned one training seed. This paper condenses those results and adds two:
+(i)~the ladder with all three seeds, each rung reported per seed with intervals: fine-tuning helps in none, while the
+refitted threshold, as the preprint noted, passes or fails depending on the seed; and
+(ii)~a decomposition of the threshold gap: a threshold refitted for a pixel cost against one fitted for IoU (post hoc),
+which separates the price of the cost from variation between floods.
+% src: paper/paper_v13.tex (the text of [8]): benchmark, 0.520, blind test, ladder with R3 on seed 42 only. It already
+% src: gives R2's gains for seeds 43 and 44 and says that its verdict depends on the seed, so (i) does not claim that as new.
+
+\begin{figure*}[t]
+\centering
+\footnotesize
+\begin{minipage}[t]{.19\textwidth}\centering\includegraphics[width=\linewidth]{figures/emsr657_radar.png}\\[2pt]
+(a) Sentinel-1 VV\end{minipage}\hspace{.02\textwidth}%
+\begin{minipage}[t]{.19\textwidth}\centering\includegraphics[width=\linewidth]{figures/emsr657_cems.png}\\[2pt]
+(b) CEMS (reference)\end{minipage}\hspace{.02\textwidth}%
+\begin{minipage}[t]{.19\textwidth}\centering\includegraphics[width=\linewidth]{figures/emsr657_ks_r9_flood.png}\\[2pt]
+(c) Fusion network\end{minipage}\hspace{.02\textwidth}%
+\begin{minipage}[t]{.19\textwidth}\centering\includegraphics[width=\linewidth]{figures/emsr657_gfm.png}\\[2pt]
+(d) Copernicus GFM\end{minipage}
+\caption{One tile of activation EMSR657 (April 2023). (c) is an earlier model of ours, the fusion network trained on
+Kuro
+Siwo (seed 42), not our best model. Inside the scored region (yellow outline): blue, flood in (b) and hits in (c) and
+(d); orange, false alarms; pink, misses. IoU on this tile: 0.761 (c) and 0.690 (d); these are not the macro scores of
+Table~\ref{tab:models}. Contains modified Copernicus Sentinel data and CEMS information (2023), \textcopyright{}
+European Union.}
+% src: assets/arena-manifest.json, pair EMSR657_AOI01, tile t02_02 (ks_r9_flood 0.7615, gfm 0.6902);
+% src: scripts/arena_assets.py (seed 42); paper/paper_v13.tex fig:quick (same assets, colours, model caveat)
+\label{fig:strip}
+\end{figure*}
 
 \section{Data}
 \textbf{Inputs.} Sentinel-1 terrain-corrected backscatter (VV, VH) from Microsoft Planetary
@@ -93,12 +124,14 @@ WorldCover~\cite{zanaga2022worldcover} flags; and Sentinel-2 L2A where it is cle
 
 \textbf{Training labels.} Our model is trained on Kuro Siwo flood labels, drawn on radar, plus the
 GEOID-Flood~\cite{chiriaco2026geoid} events that precede the benchmark and that Kuro Siwo lacks: 7,006 chips from 138
-floods, in 81 groups of floods within 100\,km. Sen1Floods11 serves only to compare training sets.
-% src: reports/v1_2_deviations.md (pooled training set row); MODEL_CARD.md
+floods. GEOID-Flood's labels are themselves derived from CEMS maps of those earlier floods. Sen1Floods11 only serves
+to compare training sets.
+% src: reports/v1_2_deviations.md (pooled training set row); MODEL_CARD.md; paper/paper_v13.tex, Limitations (GEOID-Flood)
 
 \textbf{Benchmark.} We take every CEMS flood activation from EMSR656 to EMSR898 (2023--26) with a delineation that
 can be paired with a Sentinel-1 pass within 24\,h, by a rule committed before scoring. The primary stratum holds the
-products drawn on radar satellites: 38 activations in 30 clusters (within 100\,km and 60 days), without EMSR664, our
+products drawn on non-Sentinel radar satellites: 38 activations in 30 clusters (within 100\,km and 60 days), without
+EMSR664, our
 earlier case study. Five product pairs overlap areas in Kuro Siwo. Pixels outside the area CEMS analysed, in permanent
 water, or in radar shadow or layover are not scored.
 % src: configs/datasets/cems_models_v12.yaml (overlapping_pairs, five);
@@ -107,48 +140,46 @@ water, or in radar shadow or layover are not scored.
 \section{Methods}
 \textbf{Model.} A U-Net~\cite{ronneberger2015unet} whose SAR and terrain encoder is fused with an optical encoder by
 per-pixel cross-attention, with the seasonal reference and an availability flag as extra SAR channels (18.2~million
-parameters, chips of $256\times256$ pixels at 10\,m). It is trained with a focal plus Dice loss and AdamW for at most
-30 epochs, with early stopping. On held-out location groups, its probabilities are corrected for the sampling of
+parameters, chips of $256\times256$ pixels at 10\,m). It is trained with a focal plus Dice loss, AdamW
+and early stopping. On held-out location groups, its probabilities are corrected for the sampling of
 flooded chips and calibrated~\cite{guo2017calibration}. The decision threshold $\tstar = 0.25$ on the calibrated
-probability follows from a stated cost ratio: a missed flood pixel costs three false alarms. It is meant for that
-cost, not to maximise IoU.
-% src: MODEL_CARD.md (size, chips, loss, schedule); configs/overlays/kurosiwo.yaml (30 epochs, patience 8);
+probability follows from a stated cost ratio, not from IoU: a missed flood pixel costs three false alarms.
+% src: MODEL_CARD.md (size, chips, loss, schedule); configs/overlays/kurosiwo.yaml (early stopping);
 % src: paper/paper_v13.tex sec:training (prior correction, temperature or Platt scaling); reports/protocol_v1_2.md
 
 \textbf{Metric.} IoU of the flood class, with pixels pooled within each activation and then averaged over activations
 (macro). Learned models have three training seeds (42, 43, 44). Table~\ref{tab:models} pools
-the seeds' pixels at \tstar; Table~\ref{tab:ladder} scores each seed from binned probabilities, so its mean for R1 is
-0.418 rather than 0.417.
+the seeds' pixels at \tstar; Table~\ref{tab:ladder} scores each seed from binned probabilities, so R1's mean is 0.418,
+not 0.417.
 % src: configs/datasets/cems_models_v12.yaml, configs/datasets/prospective_v12.yaml (seeds of every learned model)
 
 \textbf{Self-agreement of the reference.} For every area with two consecutive delivered delineations whose latest
 source images are at most 24\,h apart, the benchmark's own pairing window, we rasterise both at 10\,m over the region
-both observed and compute their IoU. Of 80 such pairs, one
-could no longer be downloaded. Pairs are pooled within activations, then averaged. A sensitivity row drops
+both observed and compute their IoU. Pairs are pooled within activations, then averaged. A sensitivity check drops
 pairs whose later product takes over 5\,\% of its flood from images no later than the earlier product's. Floods also
-change within 24\,h, so disagreement mixes mapping differences with real change; it is not a pure noise estimate.
+change within 24\,h, so disagreement mixes mapping differences with real change.
 % src: reports/protocol_v1_3.md 2.3, 5; reports/v1_3_deviations.md (ceiling set, sensitivity row)
 
-\textbf{The adaptation ladder.} Activations within 100\,km form 34 groups, split into five folds, because nearby
-samples inflate cross-validation~\cite{roberts2017cv}. R1 is the unadapted model at \tstar. R2 changes only the
+\textbf{The adaptation ladder.} Activations within 100\,km form 34 groups, split into five folds, since nearby samples
+inflate cross-validation~\cite{roberts2017cv}. R1 is the unadapted model at \tstar. R2 changes only the
 threshold, to the one minimising $3\,\mathrm{FN}+\mathrm{FP}$ on the other folds. R3 fine-tunes the network on
-the CEMS chips of three folds and stops early on a fourth. To have more training data, R3 also trains and validates on the
-14 product pairs whose maps were drawn wholly or partly on optical images; scoring uses the radar-drawn products only. Its learning
-rate, $10^{-5}$, was chosen with seed 42 inside fold~0's training groups, which other folds test; that choice, if
-anything, favours R3, and the three rates tried scored within 0.001 of each other. A rung is adopted only if it gains at least 0.005 macro IoU over the highest rung adopted below it \emph{and}
-is better on more than half of the activations. The rule, and the use of seed 42 for it, were committed before any
-rung was computed. R3's seeds 43 and 44 were trained later, with seed 42's result known, after we had
-committed to reporting both whatever they showed; one of their ten folds was resumed after an interruption.
-% src: reports/protocol_v1_3.md 2.1 (13 optical + 1 mixed pairs), 3; reports/v13_tuning.json (0.4240, 0.4230, 0.4239)
-% src: reports/v1_3_deviations.md (rows of 2026-12-24 and 2026-12-26: seeds 43 and 44, one fold resumed)
+the CEMS chips of three folds and stops early on a fourth. For more training data, R3 also trains and validates on 14
+product pairs drawn wholly or partly on optical images; only radar-drawn products are scored. Its learning rate
+was chosen with seed 42 on groups that other folds test, which, if anything, favours R3. A rung is adopted only if it
+gains at least 0.005 macro IoU over the highest rung adopted below it \emph{and} is better on more than half of the
+activations. The rule, and the use of seed 42 for it, were committed before any rung was computed. R3's seeds 43 and 44
+were
+trained later, knowing seed 42's result, after we had committed to reporting both, whatever they showed.
+% src: reports/protocol_v1_3.md 2.1 (13 optical + 1 mixed pairs), 3; reports/v13_tuning.json (learning rate)
+% src: reports/v1_3_deviations.md (rows of 2026-12-24 and 2026-12-26: seeds 43 and 44)
 
 \section{Results}
 All results in this section are exploratory: the benchmark was seen during development.
 
 \begin{table}[t]
 \centering
-\caption{Macro IoU against CEMS. Oracle: each activation's best threshold in hindsight. GFM covers 34 of the 38
-activations; on those 34, our model scores 0.419\sthree.}
+\caption{Macro IoU against CEMS. Oracle: each activation's best threshold in hindsight. GFM: 34 of the 38
+activations, where our model scores 0.419\sthree.}
 \label{tab:models}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}l l c c@{}}
@@ -168,15 +199,29 @@ GFM (34 activations) & --- & 0.321 & 0.427 \\
 \end{table}
 
 \subsection{Training data move the score most}
-The same fusion network scores 0.407\sthree{} trained on Kuro Siwo and 0.266\sthree{} on Sen1Floods11, below a
-physics baseline of thresholds on backscatter and its change (Table~\ref{tab:models}). The two sets differ in labels,
-size and events, so this gap is not due to the labels alone. A cleaner contrast keeps the chips and changes only the
-label: flood labels beat water labels by 0.059\sthree{} (95\,\% interval 0.039 to 0.083; better on 33 of 38), measured
-before a terrain-data fix that moved scores by about 0.01 at most. Between models trained on radar-drawn flood labels, the
-differences are about 0.01: ours leads TerraMind-base, adapted with LoRA~\cite{hu2021lora} on the same labels and
-tuning budget, by 0.012\sthree, which is not significant (Holm-adjusted $p=0.37$). Our model differs from the fusion
-network in both its seasonal input and its extra training floods, so we do not attribute their 0.010\sthree{} to
-either.
+In leave-one-event-out cross-validation on Sen1Floods11, the fusion network scores 0.608\sthree{} IoU over ten events.
+Trained on that dataset and scored against CEMS, it reaches 0.266\sthree, below a physics baseline of thresholds on
+backscatter and its change (Table~\ref{tab:models}). The drop is not purely a failure to generalise: Sen1Floods11's
+labels
+mark water, drawn mostly on the Sentinel-2 image that the network also sees, while CEMS delineates flood, and only 8 of
+the 38 activations have an optical image that is at least half clear.
+
+Trained on Kuro Siwo, the same network scores 0.407\sthree. The two training sets differ in labels, size and events, so
+this gap is not due to the labels alone. A cleaner contrast keeps the chips and changes only the label: flood labels
+beat water labels by 0.059\sthree{} (95\,\% interval 0.039 to 0.083; better on 33 of 38), measured before a terrain-data
+fix that moved scores by about 0.01 at most. Between models trained on radar-drawn flood labels, the differences are
+about 0.01: ours leads TerraMind-base, adapted with LoRA~\cite{hu2021lora} on the same labels and tuning budget, by
+0.012\sthree, which is not significant (Holm-adjusted $p=0.37$). Our model differs from the fusion network in both its
+seasonal input and its extra training floods, so we do not attribute their 0.010\sthree{} to either.
+
+GFM scores 0.321 on the 34 activations it covers, where our model scores 0.419\sthree. GFM maps no flood inside its
+exclusion mask (radar shadow and layover, dense vegetation, built-up areas); masked pixels that we score
+count as dry, which works against GFM on this reference. Its oracle, 0.427, re-admits them, so much of its deficit lies
+in
+its mask and fixed decision rule. Its grid is also coarser (20\,m).
+% src: reports/v11_sen1floods11_table.md (row 9: 0.608; 10 events, seeds 42-44); reports/cems_benchmark_strata.md
+% src: (optical at least 50 % clear: K = 8); paper/paper_v13.tex sec:gap (labels drawn on the Sentinel-2 image), sec:gfm
+% src: and Related work (GFM's mask, oracle, grid); DATA_CARD.md (GFM row and "Where GFM maps nothing")
 % src: reports/v12_cems_rebuilt.md; reports/cems_benchmark.md (P3: +0.059 [0.039, 0.083], 33/38; original tiles);
 % src: reports/v1_1_erratum.md (rebuilt minus original, +0.0000 to +0.0103);
 % src: reports/v12_cems_seen_tests.md (P5 activation: +0.012, Holm p 0.3663)
@@ -184,14 +229,15 @@ either.
 \subsection{The threshold leaves about 0.05; about half can be learned}
 Our model reaches 0.417\sthree{} at \tstar{} and would reach 0.468\sthree{} at each activation's own best threshold.
 R2, which refits the same cost on other floods, recovers little of that gap (Table~\ref{tab:ladder}). With seed 42 it
-gains 0.002\sone, so the rule did not adopt it. That verdict depends on the seed: with seeds 43 and 44, R2 gains
-0.014\sone{} and 0.011\sone{} and would have met the rule. The mean gain is 0.009\sthree.
+gains 0.002\sone, so the rule did not adopt it; with seeds 43 and 44 it gains 0.014\sone{} and 0.011\sone{} and would
+have met the rule (mean gain 0.009\sthree).
 
-R2 minimises a pixel cost, not IoU. We therefore added a post hoc variant: the threshold that maximises macro IoU on
-the other folds. It lies near 0.58 in every fold and seed (0.56 to 0.60), and gains 0.027\sone{} to 0.029\sone{}, 0.028\sthree{} on
-average, or about half of the gap. So part of what looks like model error at \tstar{} is the price of a threshold that
-prefers false alarms to misses. The remaining 0.02\sthree{} is what varies from flood to flood. This variant was
-chosen after the scores were known and changes no adopted model.
+R2 minimises a pixel cost, not IoU. A post hoc variant takes the threshold that maximises
+macro IoU on the other folds. It lies near 0.58 in every fold and seed (0.56 to 0.60), and gains 0.027\sone{} to
+0.029\sone{}, 0.028\sthree{} on
+average, or about half of the gap. So part of the apparent model error at \tstar{} is the price of
+preferring false alarms to misses. The remaining
+0.02\sthree{} is variation between floods. We chose this variant after seeing the scores.
 % src: seed_check.json: r2_over_r1 (0.002, 0.014, 0.011, mean 0.009); iou_threshold_post_hoc (15 cuts, 0.558-0.596, mean 0.577;
 % src: gains 0.027, 0.029, 0.029, mean 0.028; mean IoU 0.447); 0.468 - 0.447 = 0.021; 0.028/0.050 = 0.56
 % src: seed 44's R2 gain is 0.0105 unrounded; reports/v13_ladder_r2.md's rounded macros differ by 0.010
@@ -199,8 +245,8 @@ chosen after the scores were known and changes no adopted model.
 \begin{table}[t]
 \centering
 \caption{The adaptation ladder over 38 activations, by training seed. Better: activations improved over R1. Mean:
-each activation's IoU averaged over the seeds. The rule was fixed for seed 42; all else, with the post hoc rows and the
-intervals (95\,\%, paired bootstrap over activations), is descriptive.}
+each activation's IoU averaged over the seeds. The rule was fixed for seed 42; all else, intervals
+(95\,\%, paired bootstrap over activations) included, is descriptive.}
 \label{tab:ladder}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}l c c c r c@{}}
@@ -234,88 +280,84 @@ R3, fine-tuned & 42 & 0.380 & $-0.041$ & 15 & $[-0.077, -0.008]$ \\
 \subsection{Copernicus agrees with itself at 0.52}
 Over 79 product pairs in 34 activations, two CEMS delineations of the same area agree at 0.520 macro IoU (median pair
 0.498). Every pair is 6--24\,h apart and none shares a source image. Two radar-drawn products agree at 0.515, and the
-sensitivity row gives 0.509. Scores near 0.42 should be read beside that level, although the comparison is indicative:
+sensitivity check gives 0.509. Scores near 0.42 should be read beside that level, although the comparison is indicative:
 the pairs and the benchmark cover different areas and time gaps. On the 27 activations in both sets
-(Fig.~\ref{fig:ceiling}), consecutive products agree at 0.536 and our model scores 0.433\sthree; it is below the
+(Fig.~\ref{fig:scatter}a), consecutive products agree at 0.536 and our model scores 0.433\sthree; it is below the
 reference's self-agreement in 20, and the two are associated (Spearman $\rho = 0.51$). We chose this analysis
-after both were known. Floods that are hard to delineate may simply be hard for a model too, or both may depend on a
-third property, such as the flood's size.
+after both were known. Floods that are hard to delineate may be hard for a model too, or both may depend on a third
+property.
 % src: reports/reference_ceiling.md (79, 34, 0.520, 0.498, 0.515, 0.509; not shared 79; 6-24 h 79)
 % src: figures/ceiling_scatter_igarss.json (n 27, rho 0.509, below 20, macro 0.536 and 0.433)
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=.92\columnwidth]{figures/ceiling_scatter_igarss.png}
-\caption{Per activation: our model's IoU at \tstar{} against CEMS (y) and the IoU between two CEMS
-delineations of the same area at most 24\,h apart (x). Dashed: equal agreement. Exploratory.}
-\label{fig:ceiling}
+\includegraphics[width=\columnwidth]{figures/scatter_pair_igarss.png}
+\caption{One point per activation; dashed: equality. (a)~Our model's IoU against CEMS and the IoU between two CEMS
+delineations of the same area at most 24\,h apart ($\rho$: Spearman). (b)~R1, unadapted, and R3, fine-tuned on the other
+folds' CEMS labels: mean and range of three seeds.}
+\label{fig:scatter}
 \end{figure}
 
 \subsection{Fine-tuning on CEMS labels did not help}
 R3 scores below R1 in all three seeds: by 0.041\sone, 0.022\sone{} and 0.016\sone{} with seeds 42, 43 and
-44, and by 0.026\sthree{} on average (Table~\ref{tab:ladder}). The rule adopted no fine-tuned model, and would not
-have with either other seed. The later seeds agree with the sign of seed 42's loss, not its size: they lose about half
-as much. Only seed 42's interval excludes zero; that of the mean includes it, over activations and over the 30
-clusters ($-0.052$ to $+0.001$)\sthree. These intervals are too narrow, since they leave out the variation between
-training runs and between folds. So no seed gained, but an effect near zero cannot be ruled out.
+44, and by 0.026\sthree{} on average (Table~\ref{tab:ladder}). No seed's fine-tuned model meets the rule. Only seed 42's
+interval excludes zero; that of the mean includes it, over activations and over the 30
+clusters ($-0.052$ to $+0.001$)\sthree. These intervals are too narrow, since they leave out variation between training
+runs
+and folds. No seed
+gained; the effect may be near zero.
 
 About a third of the mean loss is in the ranking of pixels: the oracle IoU falls from 0.468\sthree{} to 0.459\sthree{}
-and average precision from 0.598\sthree{} to 0.575\sthree, both in every seed. The rest appears at \tstar, where R3
-sits 0.067\sthree{} below its oracle and R1 0.050\sthree; each fold calibrates R3 on its validation groups alone. The
-loss is uneven (Fig.~\ref{fig:ladder}): the same two of the five folds lose in every seed, 0.063\sthree{} and
-0.079\sthree{} on average, while the other three stay within 0.020\sthree{} of zero on average. The seeds share the folds and
-the learning rate, and the design cannot separate radar-drawn from optical training maps.
-% src: seed_check.json: r3_over_r1 (gains, better 15/18/17, clusters of mean_of_seeds); seeds 43 and 44 lose 0.022 and
-% src: 0.016, mean 0.019 = 0.46 of 0.041; r3_detail (ap, oracle_iou, below_oracle, change_by_fold; oracle_change
+and average precision from 0.598\sthree{} to 0.575\sthree, both in every seed. The rest appears at \tstar: R3 sits
+0.067\sthree{} below its oracle and R1 0.050\sthree; each fold calibrates R3 on its validation groups alone. The
+loss is uneven (Fig.~\ref{fig:scatter}b): the same two of the five folds lose in every seed, 0.063\sthree{} and
+0.079\sthree{} on average, while the other three stay within 0.020\sthree{} of zero on average. The seeds share
+folds and learning rate, and the effect of optical training maps is not isolated.
+% src: seed_check.json: r3_over_r1 (gains, better 15/18/17, clusters of mean_of_seeds); r3_detail (ap, oracle_iou, below_oracle, change_by_fold; oracle_change
 % src: over the mean gain = 0.36 unrounded); per-seed scores: reports/v13_r3_scores.json.gz, reports/igarss27_r3_seed{43,44}.json.gz
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=.92\columnwidth]{figures/ladder_r3_seeds.png}
-\caption{Per activation, cross-validated: the unadapted model (R1, x) against the same model fine-tuned on the other
-folds' CEMS labels (R3, y), both at \tstar. Points: mean of three seeds; bars: their range. Dashed: no change.}
-\label{fig:ladder}
-\end{figure}
-
 \section{The Blind Test}
-The benchmark above has been seen, so it cannot confirm our comparisons. The models were therefore frozen at a public git
-tag, with checkpoints pinned by hash, before any flood of the blind set was scored: every eligible CEMS
-flood activation from EMSR899 on. Scores are sealed, and their hashes are committed to a chained public ledger, until
+A benchmark already seen cannot confirm our comparisons. In a
+preregistered~\cite{nosek2018prereg} test, the models were therefore frozen at a public git tag before any
+scoring of the blind set, which is every eligible CEMS flood activation from EMSR899 on. Scores are sealed, and their
+hashes are committed to a chained public ledger, until
 20 activations in 15 clusters are scored or until 31 December 2027. Three hypotheses, that our model beats GFM, the
-adapted TerraMind and our previous model (the fusion network trained on Kuro Siwo), are tested together with a Holm correction~\cite{holm1979}. After three
-sweeps, the last on 23 November 2026, one area of one activation is scored, outside the primary stratum, and no
-activation of the primary stratum is.
+adapted TerraMind and our previous model (the fusion network trained on Kuro Siwo), are tested together with a Holm
+correction~\cite{holm1979}. As of the last sweep, on 23 November 2026, no activation of the primary stratum is scored;
+one area outside it is.
 % src: reports/protocol_v1_2.md (2.2, sealing, stopping rule, Holm family); blind/v1.2 reports/prospective/ledger.jsonl
 % src: (2026-10-14, 2026-11-11, 2026-11-23: EMSR933_AOI04 scored, optical stratum; EMSR936 settling);
 % src: checked again on 2026-12-26: 7 rows, the last of 2026-11-23, local and on origin (da00c49), so no later sweep
 
 \section{Discussion and Conclusion}
 Against Copernicus emergency maps, what a Sentinel-1 model was trained on mattered more than its architecture. The
-threshold came next: a hindsight threshold per flood is worth about 0.05 IoU, and about half of it can be learned from other
-floods, if the threshold is fitted for IoU rather than for a cost that prefers false alarms. Fine-tuning on the
-reference's own labels, with our recipe, helped in none of three seeds. Finally, two maps of the reference agree at 0.52, so a
-score near 0.42 should not be read as if a perfect 1 were available.
+threshold came next: the best one per flood is worth about 0.05 IoU, and about half of that can be learned from other
+floods by fitting for IoU rather than for a cost. Fine-tuning on the
+reference's labels, with our recipe, helped in none of three seeds. Finally, two maps of the reference agree at 0.52, so
+a score near 0.42 should not be judged against 1.
 
 Three limits apply. The benchmark was seen during development. Its 38 activations detect only large differences.
-And the self-agreement includes real change of the flood, so it is not an upper bound on what a model can score.
-Three practical lessons for benchmark builders: report the agreement of the reference beside the scores; say
-whether a threshold serves a cost or the metric; and show adaptation results for more than one seed, since here R2's
-verdict flips with either of the other two, and R3's loss more than doubled between seeds. The code, the protocols, the
-reports, our model's frozen weights and the ledger are public at \url{https://github.com/teo-clerk/floodfusion}; R3's
-scores for seeds 43 and 44 and the post hoc threshold analysis are not yet released there.
+The self-agreement includes real change of the flood, so it does not bound what a model can score.
+Three lessons for benchmark builders: report the reference's own agreement beside the scores; say whether a threshold
+serves a cost or the metric; and adapt with more than one seed, since here R2's verdict flips and R3's loss more than
+doubles between seeds. The code, protocols, reports, ledger and our model's
+frozen weights are public at \url{https://github.com/teo-clerk/floodfusion}; R3's
+scores for seeds 43 and 44 and the post hoc analysis are not yet released.
 % src: origin/main (2462859) on 2026-12-26 lacks reports/igarss27_r3_seed{43,44}.json.gz and seed_check.json. Once they
 % are pushed, end the sentence at the URL. Weights: MODEL_CARD.md ("Published weights": our model only, linked there).
 
 \section*{Acknowledgment}
 Contains modified Copernicus Sentinel data and Copernicus Emergency Management Service information (2023--26),
 \textcopyright{} European Union. AI use: Claude Code (Anthropic), an AI coding agent, wrote most of the software and
-the analysis code and drafted the study protocols, the text of every section, the tables and the figure scripts, under
-the author's direction. Gemini (Google) checked an earlier draft, and its wording suggestions were applied. The author
-wrote the project's original specification, set the research questions, directed the work, reviewed and approved the
-study protocols, the results and the text, and takes full responsibility for the content.
+analysis code and drafted the study protocols, the text of every section, the tables and the figure scripts, under the
+author's
+direction. Gemini (Google) checked earlier drafts, and its wording suggestions were applied; Codex (OpenAI) checked the
+revised draft. The author wrote
+the original specification, set the research questions, directed the work, reviewed and approved the protocols, results
+and text, and takes full responsibility for the content.
 % src: paper/paper_v13.tex, section "AI-assisted engineering and reproducibility" (the author wrote the v1.0
 % src: specification; the v1.2 and v1.3 protocols were drafted by the agent and approved); PAPER-CHECK.md, "Cross-review by
-% src: another model" (Gemini, five wording points)
+% src: another model" (Gemini, five wording points) and "Revision audit" (Codex, gpt-6-luna: no blocking issue)
 
 \bibliographystyle{IEEEtranN}
 \bibliography{../references,igarss27}

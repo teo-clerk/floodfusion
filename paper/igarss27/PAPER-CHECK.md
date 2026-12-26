@@ -1,5 +1,39 @@
 # Paper check
 
+## Revision audit, 2026-12-26 (framing revision, on top of `2ace89d`)
+
+**Verdict: READY for the author's last read.** This section holds where it differs from the older ones below.
+
+- **Numbers.** `seed_check.py` was rerun: `seed_check.json` is unchanged. A script compared Tables I and II, both figures and
+  every number added here with the sources: 31 checks, 31 pass. No number that stayed in the paper changed.
+- **Abstract:** 195 words (counted in the PDF text). It uses 0.417 only; Methods still explains Table II's 0.418.
+- **Length:** 4 pages, A4. Body, figures and Acknowledgment end on page 4, in the left column; all 16 references also end on
+  page 4. The template's margins, fonts and spacing are untouched.
+- **Build:** no overfull box, no undefined reference or citation; all fonts embedded; no TODO and no seed tag in the text.
+- **Blind test:** asked again today, `blind/v1.2` is at `da00c49` here and on origin, 7 rows, the last of
+  2026-11-23T13:11Z. The counts stand.
+- **Cross-review:** Codex CLI (gpt-6-luna, high effort, read-only) read `main.tex`, with the email redacted, and a summary of
+  the changes. It saw no PDF and no source report. Result: no blocking issue in any category, so there was nothing to apply or
+  rebut. A later read by Claude Code reworded ambiguous sentences (contribution (ii), the ladder clause, "the
+  remaining 0.02") and trimmed a few lines; Codex did not see those edits. No number was added after its review.
+
+Numbers added:
+
+| # | Location | Claim | Source | Source value | Verdict |
+|---|---|---|---|---|---|
+| 72 | Abstract, IV-A | fusion network 0.608, leave-one-event-out, ten events, three seeds | reports/v11_sen1floods11_table.md, row 9 | 0.608; seeds 42, 43, 44; 10 events | PASS |
+| 73 | IV-A | 8 of 38 activations have an optical image at least half clear | reports/cems_benchmark_strata.md | optical (>= 50 % clear): K = 8 | PASS |
+| 74 | IV-A | labels mark water, drawn mostly on Sentinel-2 | paper_v13.tex, data table and sec:gap | same | PASS |
+| 75 | IV-A | GFM's mask (shadow, layover, dense vegetation, built-up), 20 m grid, oracle re-admits masked pixels | paper_v13.tex sec:gfm and Related work; DATA_CARD.md | same | PASS |
+| 76 | Fig. 1 | tile IoU 0.761 and 0.690; seed 42; April 2023 | assets/arena-manifest.json; scripts/arena_assets.py | 0.7615, 0.6902; seed42; 2023-04-08 | PASS |
+| 77 | II | GEOID-Flood's labels derive from CEMS maps | paper_v13.tex, Limitations | same | PASS |
+
+Rows of the old table that no longer apply, because the text was cut: 40 (half as much), 53 (resumed fold), 54 (scores of the
+three learning rates), 60 (80 pairs, one missing), and parts of 37 (per-seed losses in the abstract), 63 (81 groups),
+65 (30 epochs) and 71 (three sweeps). Rows 49 and 59 are now Fig. 2b and Fig. 2a.
+
+---
+
 ## Final audit, 2026-12-26 (submission copy)
 
 **Verdict: READY for the author's last read.** No `\todo` is open and `\reviewfalse` is set. The sections below this one

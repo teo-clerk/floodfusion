@@ -12,6 +12,9 @@ reports/v13_ladder.json; the count above the diagonal is checked against the rep
 the per-activation change's median and extremes and the per-fold means, which the long paper (paper_v13.tex) cites.
 That figure stays as the preprint printed it, with seed 42. The IGARSS paper shows ``ladder_r3_seeds`` instead: the same
 plot with the mean of the training seeds 42, 43 and 44 and each activation's range over them.
+
+``scatter_pair_igarss`` is the figure the IGARSS paper prints since 2026-12-26: both IGARSS scatterplots side by side,
+drawn at their printed size (one column) so that the text is not scaled down. Same data, same summaries.
 """
 
 from __future__ import annotations
@@ -33,6 +36,7 @@ OUT = Path(__file__).resolve().parent / "figures"
 DPI = 300                   # the preprint's figures, kept as it printed them
 DPI_IGARSS = 600            # this paper's: over 300 ppi once cropped and scaled to the column
 COLUMN_IN = 3.45            # IEEE two-column width
+PAIR_NOTE_PT = 6.5          # the counts printed inside scatter_pair_igarss's panels
 BLUE, GREY = "#0072B2", "0.45"
 
 
@@ -186,12 +190,43 @@ def fig_ladder_seeds(out: Path) -> dict[str, Any]:
     return summary
 
 
+def _pair_panel(ax: plt.Axes, x: np.ndarray, y: np.ndarray, labels: tuple[str, str], note: str) -> None:
+    """One square panel of ``scatter_pair_igarss``: the diagonal, the points, and its counts in the corner."""
+    ax.plot([0, 1], [0, 1], color=GREY, lw=0.6, ls="--", zorder=1)
+    ax.scatter(x, y, s=9, color=BLUE, edgecolor="white", linewidth=0.3, zorder=2)
+    ticks = [0, 0.5, 1]
+    ax.set(xlim=(0, 1), ylim=(0, 1), xlabel=labels[0], ylabel=labels[1], xticks=ticks, yticks=ticks)
+    ax.text(0.03, 0.98, note, ha="left", va="top", fontsize=PAIR_NOTE_PT, linespacing=1.1)
+    ax.set_aspect("equal")
+
+
+def fig_scatter_pair(out: Path) -> None:
+    """(a) the model against the reference's self-agreement; (b) R3 against R1, mean and range of the three seeds."""
+    ceiling = ceiling_pairs()
+    stats_a = ceiling_stats(ceiling)
+    r1, r3 = ladder_seed_pairs()
+    x, y = np.array(list(r1.values())), np.array(list(r3.values()))     # activations x seeds
+    mx, my = x.mean(axis=1), y.mean(axis=1)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(COLUMN_IN, 1.68), layout="constrained")
+    _pair_panel(left, *np.array(list(ceiling.values())).T,
+                ("(a) IoU between two CEMS maps", "Our model's IoU at $\\tau^*$"),
+                f"$n$ = {stats_a['n']}, $\\rho$ = {stats_a['spearman_rho']:.2f}\n"
+                f"model below: {stats_a['model_below_ceiling']}")
+    right.errorbar(mx, my, xerr=[mx - x.min(axis=1), x.max(axis=1) - mx], yerr=[my - y.min(axis=1), y.max(axis=1) - my],
+                   fmt="none", ecolor="0.7", elinewidth=0.5, zorder=1.5)
+    _pair_panel(right, mx, my, ("(b) R1, unadapted: IoU at $\\tau^*$", "R3, fine-tuned: IoU at $\\tau^*$"),
+                f"$n$ = {len(r1)}, 3 seeds\nR3 better: {int((my > mx).sum())} of {len(r1)}")
+    fig.savefig(out / "scatter_pair_igarss.png", dpi=DPI_IGARSS)
+    plt.close(fig)
+
+
 def main() -> None:
     _style()
     OUT.mkdir(parents=True, exist_ok=True)
     for summary in (fig_ceiling(OUT), fig_ceiling(OUT, "ceiling_scatter_igarss", "Our model's IoU", DPI_IGARSS),
                     fig_ladder(OUT), fig_ladder_seeds(OUT)):
         print(json.dumps({k: v for k, v in summary.items() if k != "activations"}))  # noqa: T201 - the numbers plotted
+    fig_scatter_pair(OUT)
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 # IGARSS 2027 paper (submission copy)
 
-Finalized on 2026-12-26: no open TODO, `\reviewfalse`, not submitted yet. State and open items: `FINAL-REPORT.md`.
+Revised on 2026-12-26 (framing, new Fig. 1): no open TODO, `\reviewfalse`, not submitted yet. State and open items: `FINAL-REPORT.md`.
 
 A 4-page full paper for IGARSS 2027 (Reykjavík, 11–16 July 2027). Read on the official site on 2026-12-24:
 
 - **Deadline:** Monday 11 January 2027, 23:59 AoE. Notifications: 12 March 2027. If accepted: final paper, one paid
   author registration and early-bird prices all close on 30 April 2027.
-- **Format:** at most 4 pages with figures; references are not counted (read again on 2026-12-26). The PDF has 5: the
-  text ends on page 4 and the last references are on page 5. English, two columns, A4 or US Letter, embedded
+- **Format:** at most 4 pages with figures; references are not counted (read again on 2026-12-26). The PDF has 4,
+  references included. English, two columns, A4 or US Letter, embedded
   fonts, no page numbers, PDF under 15 MB, named `clericijurado.pdf` (first author's surname).
 - **AI use** must be disclosed in the acknowledgment: the system, the sections and the level of use (IEEE policy).
 - **Sources:** [paper kit](https://2027.ieeeigarss.org/papers/paper_kit.php),
@@ -27,7 +27,8 @@ A 4-page full paper for IGARSS 2027 (Reykjavík, 11–16 July 2027). Read on the
 - **Figure 1** is exploratory: the association between the model's score and Copernicus's self-agreement was looked at
   after both were known (`reports/v1_3_deviations.md`).
 - **Shared figures.** `ceiling_scatter.png` and `ladder_r3.png` (seed 42) belong to the preprint and stay as it printed
-  them. This paper uses `ceiling_scatter_igarss.png` and `ladder_r3_seeds.png`.
+  them. This paper prints `scatter_pair_igarss.png`, which joins the data of `ceiling_scatter_igarss` and
+  `ladder_r3_seeds`, and `emsr657_*.png`, copies of the preprint's Fig. 4 panels in `paper/figures/`.
 
 ## Build
 

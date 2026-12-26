@@ -1,4 +1,93 @@
-# Final report: IGARSS 2027 paper, 2026-12-26
+# Final report: IGARSS 2027 paper
+
+## Revision of 2026-12-26: framing, Fig. 1 and length
+
+**The paper is ready for the author's last read.** Not submitted, not pushed. The report of the earlier version follows this
+section; where they differ, this one holds.
+
+- **Title:** How Close Is Sentinel-1 Flood Mapping to Its Copernicus Reference?
+- **PDF:** `paper/igarss27/clericijurado.pdf` (same file as `main.pdf`; PDFs are not committed).
+- **Length:** 4 pages. Body, figures and Acknowledgment end on page 4, and so do the references (none on page 5).
+
+### Before you submit
+
+1. **Read the whole text once.** The Acknowledgment says that you reviewed and approved it, and this revision reworded most
+   sections.
+2. **Unreleased data.** The paper still says that R3's scores for seeds 43 and 44 and the post hoc analysis are not yet
+   released. If you publish them first, end that sentence at the URL.
+3. **Blind-test sweep.** If you run one before submitting, update the last sentence of Section V.
+
+Deadline: Monday 11 January 2027, 23:59 AoE.
+
+### What changed
+
+| Fix | Change |
+| --- | --- |
+| 1. Abstract | Rewritten, 195 words. Opens with 0.608 against 0.266 |
+| 2. Introduction | Says what the preprint already has and what is new. "Recalibration" is gone where it meant R2 |
+| 3. Figures | New Fig. 1 (radar, CEMS, prediction, GFM). The two scatterplots are now Fig. 2a and 2b, redrawn at print size |
+| 4. GFM | New paragraph in IV-A: its mask, scored as dry, works against it; its oracle, 0.427, re-admits those pixels; 20 m grid |
+| 5. Cuts | Shorter title and Acknowledgment. Out: the resumed fold, the missing download, the learning-rate scores, the sweep count, the epoch limit |
+
+### Where I departed from the brief
+
+- **R2's seed-dependent verdict is not claimed as new.** The preprint already gives R2's gains for seeds 43 and 44 and says
+  that the verdict depends on the seed. The paper says so. What is new is R3 with all three seeds, the per-seed intervals and
+  the threshold fitted for IoU.
+- **One more caveat on 0.608 against 0.266.** Besides water against flood labels, only 8 of the 38 activations have a mostly
+  clear optical image, and this network uses optical input. The paper says both.
+- **One added sentence in Data:** GEOID-Flood's labels are themselves derived from CEMS maps of earlier floods. It matters when
+  our model is compared with GFM.
+
+### Abstract, verbatim (195 words)
+
+> A SAR–optical fusion network that scores 0.608 IoU in leave-one-event-out cross-validation on Sen1Floods11 scores
+> only 0.266 against the flood maps of the Copernicus Emergency Management Service (CEMS). We ask what limits this
+> agreement, on 38 CEMS activations of 2023–26 drawn on non-Sentinel radar satellites, with models not trained on
+> them. Training data matter most: trained on radar-drawn flood labels instead, the same network scores 0.407. Our
+> best model scores 0.417, an adapted TerraMind 0.405, and Copernicus's Global Flood Monitoring product 0.321 on the
+> 34 activations it covers. The reference is itself uncertain: consecutive CEMS delineations of the same area, 6–24 h
+> apart, agree at 0.520 over 34 activations, to our knowledge the first measurement of this agreement. The threshold
+> also matters: ours follows from a cost ratio, while each flood's best threshold in hindsight would give 0.468.
+> Refitting that cost on other floods recovers little of the gap; fitting for IoU, post hoc, recovers about half.
+> Fine-tuning on CEMS labels helped in none of three training seeds (mean change −0.026, interval including zero).
+> These results are exploratory, on a benchmark seen during development; the frozen models face a preregistered,
+> sealed blind test on new floods.
+
+### Figure 1: source and caption
+
+The panels are unmodified copies of the preprint's Fig. 4 (`paper/figures/emsr657_*.png`). The caption says that it is one tile,
+that the prediction is an earlier model (fusion network, seed 42) and not our best one, and that 0.761 and 0.690 are tile
+scores, not Table I's. It does not say "v1.1", a name this paper never uses.
+
+### AI-use statement, verbatim
+
+> AI use: Claude Code (Anthropic), an AI coding agent, wrote most of the software and analysis code and drafted the
+> study protocols, the text of every section, the tables and the figure scripts, under the author's direction. Gemini
+> (Google) checked earlier drafts, and its wording suggestions were applied; Codex (OpenAI) checked the revised
+> draft. The author wrote the original specification, set the research questions, directed the work, reviewed and
+> approved the protocols, results and text, and takes full responsibility for the content.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Build | `tectonic main.tex`: no overfull box, no undefined reference or citation |
+| Numbers | 31 of 31 checks pass; `seed_check.json` unchanged after a rerun |
+| Figures | the older figure files are byte-identical after `make_figures.py`; rendered pages looked at; Fig. 1 at 284 ppi, Fig. 2's text at 6.5 to 7.5 pt |
+| Fonts and text | all fonts embedded; no TODO, no seed tag |
+| Cross-review | Codex (gpt-6-luna), read-only: no blocking issue. It saw the LaTeX source, not the PDF or the reports |
+
+### Remaining risks
+
+- After Codex's review a few sentences were reworded for clarity and length. No number was added, but only Claude Code has
+  checked them.
+- Page 4 has about two free lines. A longer Section V or Acknowledgment may push references to page 5, which the rules allow.
+- Holm 1979 has still not been matched online.
+
+---
+
+## Earlier version, 2026-12-26 (`2ace89d`)
 
 **The paper is ready for the author's last read.** `main.tex` builds as the submission copy with no open TODO. Nothing was
 pushed, uploaded or submitted. The Gemini cross-review of this version ran on Troya's machine (agy there is signed in; on this laptop it is not) and found no blocking issues.
