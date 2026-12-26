@@ -30,7 +30,7 @@ Deadline: Monday 11 January 2027, 23:59 AoE.
 | Conclusion | Availability sentence corrected (point 1); it also says that the public weights are our model's only |
 | Acknowledgment | AI statement completed; TODO removed |
 | Figures 1 and 2 | Same data, drawn at 600 dpi instead of 300 (about 490 ppi in print, was about 250) |
-| Build | `\reviewfalse`; PDF title, author and keywords; upright "m" in one reference title |
+| Build | `\reviewfalse`; PDF title, author and keywords |
 
 `make_figures.py` has the new resolution for this paper's two figures only. `README.md` and `PAPER-CHECK.md` are updated.
 
@@ -43,15 +43,14 @@ Deadline: Monday 11 January 2027, 23:59 AoE.
 
 ## AI-use statement, verbatim
 
-> AI use: Claude Code (Anthropic), an AI coding agent, wrote most of the software and the analysis code and drafted the study protocols, the text of every section, the tables and the figure scripts, under the author's direction. Gemini (Google) checked an earlier draft, and its wording suggestions were applied. The author conceived the research questions, directed the work, reviewed and approved the study design, the rules, the results and the text, and takes full responsibility for the content.
+> AI use: Claude Code (Anthropic), an AI coding agent, wrote most of the software and the analysis code and drafted the study protocols, the text of every section, the tables and the figure scripts, under the author's direction. Gemini (Google) checked an earlier draft, and its wording suggestions were applied. The author wrote the project's original specification, set the research questions, directed the work, reviewed and approved the study protocols, the results and the text, and takes full responsibility for the content.
 
 Differences from the brief:
 
 - **"Drafted the text of every section"**, not "helped draft": it is the stronger wording the draft already had, it is what
   the preprint says, and IEEE asks for the sections.
-- **The author "conceived the research questions ... reviewed and approved the study design"**, not "designed": the
-  preprint, cited in this paper, says that Claude Code drafted the study design and the protocols and the author approved
-  them.
+- **Your design work is stated exactly**, not as "designed": you wrote the original specification and set the questions;
+  the later study protocols were drafted by Claude Code and approved by you. The preprint, cited in this paper, says so.
 - **Gemini is named**, because five of its wording suggestions are in the text.
 
 It also states that you reviewed the results and the text, so read the whole paper before submitting.
