@@ -23,8 +23,9 @@ are the earlier audit of the same day; where they differ, this one holds.
 - **References.** 16 cited, 16 listed; 15 matched online today: 8 by DOI (Crossref, DataCite), 3 on arXiv, Kuro Siwo
   (OpenAlex), Guo 2017 (PMLR), the preprint's DOI (right title and author) and the CEMS page (it answers). **Holm 1979 is
   not checked online:** Crossref's search did not return it.
-- **Cross-review by another model: not done on this version.** `agy` is signed out on this laptop; its one headless try
-  ended in "Authentication required" and, by instruction, was not repeated. Gemini did read the earlier draft (below).
+- **Cross-review by another model: done on this version.** `agy` is signed out on this laptop, so Gemini reviewed
+  main.tex via `agy` on Troya's machine (low effort): no blocking issues (numbers, format, disclosure, typos, captions).
+  Gemini also read the earlier draft (below).
 
 ---
 

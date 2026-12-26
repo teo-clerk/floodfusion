@@ -1,7 +1,7 @@
 # Final report: IGARSS 2027 paper, 2026-12-26
 
 **The paper is ready for the author's last read.** `main.tex` builds as the submission copy with no open TODO. Nothing was
-pushed, uploaded or submitted. The one check that did not happen is the Gemini cross-review of this version.
+pushed, uploaded or submitted. The Gemini cross-review of this version ran on Troya's machine (agy there is signed in; on this laptop it is not) and found no blocking issues.
 
 - PDF: `paper/igarss27/main.pdf`, and the same file as `clericijurado.pdf`, the name the site asks for (PDFs are not
   committed).
@@ -16,7 +16,7 @@ pushed, uploaded or submitted. The one check that did not happen is the Gemini c
 2. **AI statement.** It differs from your brief in three ways, explained below. Please read it once.
 3. **Blind-test sweep.** The reminder (GitHub issue #10) has been open since 30 November, and EMSR936 was still settling
    on 23 November. If you run a sweep before submitting, update the counts in Section V.
-4. **Cross-review.** `agy` is signed out on this laptop. Sign in and rerun if you want it.
+4. **Cross-review.** Done on Troya's machine via `agy` (Gemini, low effort, main.tex only): no blocking issues; numbers, IEEE format/author block, AI disclosure, typos and caption references all passed.
 
 Deadline: Monday 11 January 2027, 23:59 AoE.
 
@@ -65,7 +65,7 @@ It also states that you reviewed the results and the text, so read the whole pap
 | Text | no TODO, no 1s/3s tag; author block and Acknowledgment present |
 | Layout | the pages were rendered and looked at |
 | References | 16 cited, 16 listed; 15 matched online. Holm 1979 was not found by Crossref's search |
-| Cross-review | **not done:** the one headless `agy` try ended in "Authentication required"; not repeated, as instructed. No paper text was sent |
+| Cross-review | Gemini via `agy` on Troya's machine (laptop agy signed out): no blocking issues |
 
 ## Remaining risks
 
