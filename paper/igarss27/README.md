@@ -15,12 +15,14 @@ A 4-page full paper for IGARSS 2027 (Reykjavík, 11–16 July 2027). Read on the
 
 - **Sources.** Every number comes from a committed report or from `seed_check.json`, named in a `% src:` comment.
 - **Seeds.** In the review copy, each model number carries a tag: **1s** (one training seed) or **3s** (three). R3
-  exists for seed 42 only. The ladder's verdicts are protocol v1.3's, on seed 42, and do not change; other seeds and
-  all intervals are descriptive.
+  has seeds 42, 43 and 44 since 2026-12-26. The ladder's verdicts are protocol v1.3's, on seed 42, and do not change;
+  other seeds and all intervals are descriptive.
 - **Submission copy.** Change `\reviewtrue` to `\reviewfalse` in `main.tex`. The build then fails while a `\todo` is
   open.
 - **Figure 1** is exploratory: the association between the model's score and Copernicus's self-agreement was looked at
   after both were known (`reports/v1_3_deviations.md`).
+- **Shared figures.** `ceiling_scatter.png` and `ladder_r3.png` (seed 42) belong to the preprint and stay as it printed
+  them. This paper uses `ceiling_scatter_igarss.png` and `ladder_r3_seeds.png`.
 
 ## Build
 
@@ -34,4 +36,14 @@ cd paper/igarss27 && tectonic main.tex                     # main.pdf (not commi
 
 `scripts/igarss27_r3_seeds.sh 43 44` repeats rung 3 with the v1.3 recipe in `runs/igarss27/` (approved by the author on
 2026-12-24). It is exploratory. The rule "both seeds are reported, whatever they show" is logged in
-`reports/v1_3_deviations.md`, committed before the first run. Progress: `scripts/igarss27_progress.sh`.
+`reports/v1_3_deviations.md`, committed before the first run. Both finished on 2026-12-26; their scores are
+`reports/igarss27_r3_seed43.json.gz` and `reports/igarss27_r3_seed44.json.gz`, copied unchanged from the runs.
+
+| Seed | R1 | R3 | Gain | Better | 95 % interval |
+| --- | --- | --- | --- | --- | --- |
+| 42 | 0.421 | 0.380 | -0.041 | 15 of 38 | [-0.077, -0.008] |
+| 43 | 0.427 | 0.405 | -0.022 | 18 of 38 | [-0.048, +0.003] |
+| 44 | 0.408 | 0.392 | -0.016 | 17 of 38 | [-0.046, +0.012] |
+| mean | 0.418 | 0.392 | -0.026 | 16 of 38 | [-0.055, +0.000] |
+
+The audit of every number is in `PAPER-CHECK.md`.

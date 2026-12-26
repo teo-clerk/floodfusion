@@ -11,6 +11,10 @@ Intervals are paired bootstraps, chosen after the scores were known: descriptive
 
 ``iou_threshold_post_hoc`` was added on 2026-12-24 after an independent review of the draft. R2 minimises a pixel cost,
 not IoU, so R2 alone cannot say how much of the gap to the per-activation oracle one shared threshold could close.
+
+``r3_detail`` was added on 2026-12-26 with R3's seeds 43 and 44: where R3's loss sits (folds, distance to the oracle),
+for every seed and for their mean. Both seeds are reported by a rule committed before they were trained
+(``reports/v1_3_deviations.md``).
 """
 
 from __future__ import annotations
@@ -75,6 +79,31 @@ def r3_scores(seed: int) -> Path:
     return REPORTS / ("v13_r3_scores.json.gz" if seed == 42 else f"igarss27_r3_seed{seed}.json.gz")
 
 
+def r3_ious(seed: int, v12: Mapping[str, Any],
+            fold_of: Mapping[str, str]) -> tuple[dict[str, float], dict[str, dict[str, np.ndarray]]]:
+    """R3's IoU per activation, each at the tau* of the fold model that held it out, and the histograms behind it."""
+    scores = ladder.load_scores(r3_scores(seed))
+    ladder._check_same_stacks(v12, scores)
+    tau = {f: float(p["tau"]) for f, p in scores["fold_priors"].items()}
+    tuned = ladder.unit_histograms(scores, model=ladder.R3_KEY, seed=f"seed{seed}")
+    return {a: ladder.rung1({a: h}, tau=tau[fold_of[a]])[a] for a, h in tuned.items()}, tuned
+
+
+def r3_detail(r1: Mapping[str, float], r3: Mapping[str, float], free1: Mapping[str, float],
+              free3: Mapping[str, float], fold_of: Mapping[str, str]) -> dict[str, Any]:
+    """Where R3's change sits: per fold, in the oracle IoU, and in the distance between tau* and that oracle."""
+    change = {a: r3[a] - r1[a] for a in sorted(r1)}
+    macro1, macro3 = float(np.mean(list(r1.values()))), float(np.mean(list(r3.values())))
+    by_fold = {f: [c for a, c in change.items() if fold_of[a] == f] for f in sorted(set(fold_of.values()))}
+    return {"change_median": round(float(np.median(list(change.values()))), 3),
+            "change_by_fold": {f: round(float(np.mean(c)), 3) for f, c in by_fold.items()},
+            "better_by_fold": {f: f"{sum(x > 0 for x in c)} of {len(c)}" for f, c in by_fold.items()},
+            "ap": [round(free1["ap"], 3), round(free3["ap"], 3)],
+            "oracle_iou": [round(free1["oracle_iou"], 3), round(free3["oracle_iou"], 3)],
+            "oracle_change": round(free3["oracle_iou"] - free1["oracle_iou"], 3),
+            "below_oracle": [round(free1["oracle_iou"] - macro1, 3), round(free3["oracle_iou"] - macro3, 3)]}
+
+
 def mean_over(per_seed: Mapping[int, Mapping[str, float]]) -> dict[str, float]:
     return {name: float(np.mean([s[name] for s in per_seed.values()])) for name in next(iter(per_seed.values()))}
 
@@ -89,31 +118,35 @@ def main() -> None:
     free: dict[str, Any] = {}
     single: dict[str, Any] = {}
     fitted: dict[int, dict[str, float]] = {}
+    free1: dict[int, dict[str, float]] = {}
+    free3: dict[int, dict[str, float]] = {}
     for seed in SEEDS:
         units = ladder.unit_histograms(v12, seed=f"seed{seed}")
         r1[seed], (r2[seed], _) = ladder.rung1(units, tau=TAU), ladder.rung2(units, fold_of)
-        free[f"r1_seed{seed}"] = {k: round(v, 3) for k, v in ladder._threshold_free(units).items()}
+        free1[seed] = ladder._threshold_free(units)
+        free[f"r1_seed{seed}"] = {k: round(v, 3) for k, v in free1[seed].items()}
         tau_best, macro_best = best_iou_threshold(units)
         fitted[seed], cuts = crossfit_iou(units, fold_of)
         single[f"seed{seed}"] = {"hindsight_threshold": round(tau_best, 3), "hindsight_macro_iou": round(macro_best, 3),
                                  "crossfit_thresholds": {f: round(c, 3) for f, c in cuts.items()},
                                  "crossfit_over_r1": compare(r1[seed], fitted[seed], cluster_of)}
         if r3_scores(seed).is_file():
-            scores = ladder.load_scores(r3_scores(seed))
-            ladder._check_same_stacks(v12, scores)
-            tau = {f: float(p["tau"]) for f, p in scores["fold_priors"].items()}
-            tuned = ladder.unit_histograms(scores, model=ladder.R3_KEY, seed=f"seed{seed}")
-            r3[seed] = {a: ladder.rung1({a: h}, tau=tau[fold_of[a]])[a] for a, h in tuned.items()}
-            free[f"r3_seed{seed}"] = {k: round(v, 3) for k, v in ladder._threshold_free(tuned).items()}
+            r3[seed], tuned = r3_ious(seed, v12, fold_of)
+            free3[seed] = ladder._threshold_free(tuned)
+            free[f"r3_seed{seed}"] = {k: round(v, 3) for k, v in free3[seed].items()}
     result = {
         "note": "Protocol v1.3's verdicts use seed 42 only. Other seeds and all intervals are descriptive.",
         "r2_over_r1": {**{f"seed{s}": compare(r1[s], r2[s], cluster_of) for s in SEEDS},
                        "mean_of_seeds": compare(mean_over(r1), mean_over(r2), cluster_of)},
         "r3_over_r1": {f"seed{s}": compare(r1[s], r3[s], cluster_of) for s in r3},
+        "r3_detail": {f"seed{s}": r3_detail(r1[s], r3[s], free1[s], free3[s], fold_of) for s in r3},
         "iou_threshold_post_hoc": single, "threshold_free": free, "r3_seeds_available": sorted(r3)}
     single["mean_of_seeds"] = compare(mean_over(r1), mean_over(fitted), cluster_of)
     if len(r3) > 1:
         result["r3_over_r1"]["mean_of_seeds"] = compare(mean_over({s: r1[s] for s in r3}), mean_over(r3), cluster_of)
+        result["r3_detail"]["mean_of_seeds"] = r3_detail(
+            mean_over({s: r1[s] for s in r3}), mean_over(r3), mean_over({s: free1[s] for s in r3}), mean_over(free3),
+            fold_of)
     OUT.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=1))  # noqa: T201 - the numbers the paper cites
 

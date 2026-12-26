@@ -20,13 +20,10 @@
   \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
   \newcommand{\sone}{\textsuperscript{\textcolor{red}{\textbf{1s}}}}      % a single training seed
   \newcommand{\sthree}{\textsuperscript{\textcolor{blue}{\textbf{3s}}}}   % three training seeds (42, 43, 44)
-  \newcommand{\pendingrows}{ & 43 & \multicolumn{4}{l}{\todo{not trained yet}} \\
-                             & 44 & \multicolumn{4}{l}{\todo{not trained yet}} \\}
 \else
   \newcommand{\todo}[1]{\errmessage{Open TODO in a submission build: #1}}
   \newcommand{\sone}{}
   \newcommand{\sthree}{}
-  \newcommand{\pendingrows}{}
 \fi
 
 \begin{document}
@@ -48,10 +45,12 @@ limits the agreement. The training data matter most: one network reaches 0.407 m
 flood labels and 0.266 when trained on Sen1Floods11. Our best model reaches 0.417 at a threshold set by a stated cost
 ratio, and 0.468 at each flood's best threshold in hindsight. Refitting that cost on other floods recovers little of
 the 0.05; a threshold fitted for IoU instead, in a post hoc analysis, recovers about half. The reference has limits
-too: two CEMS delineations of the same area, 6--24\,h apart, agree at 0.520 over 34 activations. Fine-tuning on CEMS labels lowers the score from 0.421 to 0.380 in the one seed trained,
-so a rule fixed in advance adopted no new model. These results are exploratory; the frozen models are under a
+too: two CEMS delineations of the same area, 6--24\,h apart, agree at 0.520 over 34 activations. Fine-tuning on CEMS labels helped in none
+of three training seeds: it lost 0.016 to 0.041 by seed and 0.026 on average (0.418 to 0.392), with an interval that
+includes zero, and a rule fixed in advance for one seed adopted no new model. These results are exploratory; the frozen models are under a
 preregistered, sealed blind test on new floods.
-% src: reports/v12_cems_rebuilt.md (0.407, 0.266, 0.417, 0.468); seed_check.json (0.009 and 0.028 of 0.050; 0.421, 0.380);
+% src: reports/v12_cems_rebuilt.md (0.407, 0.266, 0.417, 0.468); seed_check.json (0.009 and 0.028 of 0.050;
+% src: r3_over_r1: mean 0.418, 0.392, -0.026; seeds -0.041, -0.022, -0.016);
 % src: reports/reference_ceiling.md (0.520, 34; every pair 6-24 h apart)
 \end{abstract}
 
@@ -110,7 +109,7 @@ cost, not to maximise IoU.
 % src: paper/paper_v13.tex sec:training (prior correction, temperature or Platt scaling); reports/protocol_v1_2.md
 
 \textbf{Metric.} IoU of the flood class, with pixels pooled within each activation and then averaged over activations
-(macro). Learned models have three training seeds (42, 43, 44) unless stated otherwise. Table~\ref{tab:models} pools
+(macro). Learned models have three training seeds (42, 43, 44). Table~\ref{tab:models} pools
 the seeds' pixels at \tstar; Table~\ref{tab:ladder} scores each seed from binned probabilities, so its mean for R1 is
 0.418 rather than 0.417.
 % src: configs/datasets/cems_models_v12.yaml, configs/datasets/prospective_v12.yaml (seeds of every learned model)
@@ -128,11 +127,13 @@ samples inflate cross-validation~\cite{roberts2017cv}. R1 is the unadapted model
 threshold, to the one minimising $3\,\mathrm{FN}+\mathrm{FP}$ on the other folds. R3 fine-tunes the network on
 the CEMS chips of three folds and stops early on a fourth. To have more training data, R3 also trains and validates on the
 14 product pairs whose maps were drawn wholly or partly on optical images; scoring uses the radar-drawn products only. Its learning
-rate, $10^{-5}$, was chosen inside fold~0's training groups, which other folds test; that choice, if anything, favours R3,
-and the three rates tried scored within 0.001 of each other. A rung is adopted only if it gains at least 0.005 macro IoU over the highest rung adopted below it \emph{and}
+rate, $10^{-5}$, was chosen with seed 42 inside fold~0's training groups, which other folds test; that choice, if
+anything, favours R3, and the three rates tried scored within 0.001 of each other. A rung is adopted only if it gains at least 0.005 macro IoU over the highest rung adopted below it \emph{and}
 is better on more than half of the activations. The rule, and the use of seed 42 for it, were committed before any
-rung was computed.
+rung was computed. R3's seeds 43 and 44 were trained later, with seed 42's result known, after we had
+committed to reporting both whatever they showed; one of their ten folds was resumed after an interruption.
 % src: reports/protocol_v1_3.md 2.1 (13 optical + 1 mixed pairs), 3; reports/v13_tuning.json (0.4240, 0.4230, 0.4239)
+% src: reports/v1_3_deviations.md (rows of 2026-12-24 and 2026-12-26: seeds 43 and 44, one fold resumed)
 
 \section{Results}
 All results in this section are exploratory: the benchmark was seen during development.
@@ -190,9 +191,9 @@ chosen after the scores were known and changes no adopted model.
 
 \begin{table}[t]
 \centering
-\caption{The adaptation ladder over 38 activations, by training seed. Better: activations improved over R1. The rule
-was fixed for seed 42; other seeds, the post hoc rows and all intervals (95\,\%, paired bootstrap over activations)
-are descriptive.}
+\caption{The adaptation ladder over 38 activations, by training seed. Better: activations improved over R1. Mean:
+each activation's IoU averaged over the seeds. The rule was fixed for seed 42; all else, with the post hoc rows and the
+intervals (95\,\%, paired bootstrap over activations), is descriptive.}
 \label{tab:ladder}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}l c c c r c@{}}
@@ -202,17 +203,22 @@ Rung & Seed & IoU & Gain & Better & 95\,\% interval \\
 R1, unadapted & 42 & 0.421 & --- & --- & --- \\
  & 43 & 0.427 & --- & --- & --- \\
  & 44 & 0.408 & --- & --- & --- \\
+ & mean & 0.418 & --- & --- & --- \\
 \midrule
 R2, threshold for cost & 42 & 0.423 & $+0.002$ & 26 & $[+0.000, +0.005]$ \\
  & 43 & 0.441 & $+0.014$ & 31 & $[+0.010, +0.018]$ \\
  & 44 & 0.418 & $+0.011$ & 34 & $[+0.007, +0.014]$ \\
+ & mean & 0.427 & $+0.009$ & 33 & $[+0.006, +0.012]$ \\
 \midrule
 Threshold for IoU & 42 & 0.447 & $+0.027$ & 28 & $[+0.014, +0.041]$ \\
 (post hoc) & 43 & 0.456 & $+0.029$ & 28 & $[+0.015, +0.043]$ \\
  & 44 & 0.437 & $+0.029$ & 29 & $[+0.015, +0.044]$ \\
+ & mean & 0.447 & $+0.028$ & 29 & $[+0.016, +0.041]$ \\
 \midrule
 R3, fine-tuned & 42 & 0.380 & $-0.041$ & 15 & $[-0.077, -0.008]$ \\
-\pendingrows
+ & 43 & 0.405 & $-0.022$ & 18 & $[-0.048, +0.003]$ \\
+ & 44 & 0.392 & $-0.016$ & 17 & $[-0.046, +0.012]$ \\
+ & mean & 0.392 & $-0.026$ & 16 & $[-0.055, +0.000]$ \\
 \bottomrule
 \end{tabular}
 % src: seed_check.json; seed 42 of R1-R3 also in reports/v13_ladder.md
@@ -228,34 +234,39 @@ reference's self-agreement in 20, and the two are associated (Spearman $\rho = 0
 after both were known. Floods that are hard to delineate may simply be hard for a model too, or both may depend on a
 third property, such as the flood's size.
 % src: reports/reference_ceiling.md (79, 34, 0.520, 0.498, 0.515, 0.509; not shared 79; 6-24 h 79)
-% src: figures/ceiling_scatter.json (n 27, rho 0.509, below 20, macro 0.536 and 0.433)
+% src: figures/ceiling_scatter_igarss.json (n 27, rho 0.509, below 20, macro 0.536 and 0.433)
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=.92\columnwidth]{figures/ceiling_scatter.png}
+\includegraphics[width=.92\columnwidth]{figures/ceiling_scatter_igarss.png}
 \caption{Per activation: our model's IoU at \tstar{} against CEMS (y) and the IoU between two CEMS
 delineations of the same area at most 24\,h apart (x). Dashed: equal agreement. Exploratory.}
 \label{fig:ceiling}
 \end{figure}
 
 \subsection{Fine-tuning on CEMS labels did not help}
-R3 scores 0.380\sone{} against R1's 0.421\sone{} and is better on only 15 of the 38 activations, so the rule adopted
-no fine-tuned model. Part of the loss is in the ranking of pixels: average precision falls from 0.606\sone{} to
-0.573\sone, and the oracle IoU from 0.468\sone{} to 0.457\sone. Most of it, though, appears at \tstar, where R3 sits
-0.077\sone{} below its oracle and R1 0.047\sone; each fold calibrates R3 on its validation groups alone. The loss is
-also uneven (Fig.~\ref{fig:ladder}): two of the five folds fall by about 0.10\sone{} each, while the other three
-change by less than 0.02\sone. Intervals over the 30 clusters are nearly the same ($-0.074$ to $-0.005$)\sone. One
-seed cannot separate the effect of the labels from that of the training run, nor can this design separate radar-drawn
-from optical training maps.
-\todo{revise this, the abstract and the conclusion if R3 gets seeds 43 and 44, whatever they show}
-% src: seed_check.json (clusters); reports/v13_ladder.md (AP, oracle, 15 of 38); 0.457-0.380 = 0.077, 0.468-0.421 = 0.047
-% src: figures/ladder_r3.json (fold0 0.367 -> 0.270, fold1 0.401 -> 0.297; others +0.016, -0.011, +0.004)
+R3 scores below R1 in all three seeds: by 0.041\sone, 0.022\sone{} and 0.016\sone{} with seeds 42, 43 and
+44, and by 0.026\sthree{} on average (Table~\ref{tab:ladder}). The rule adopted no fine-tuned model, and would not
+have with either other seed. The later seeds agree with the sign of seed 42's loss, not its size: they lose about half
+as much. Only seed 42's interval excludes zero; that of the mean includes it, over activations and over the 30
+clusters ($-0.052$ to $+0.001$)\sthree. These intervals are too narrow, since they leave out the variation between
+training runs and between folds. So no seed gained, but an effect near zero cannot be ruled out.
+
+About a third of the mean loss is in the ranking of pixels: the oracle IoU falls from 0.468\sthree{} to 0.459\sthree{}
+and average precision from 0.598\sthree{} to 0.575\sthree, both in every seed. The rest appears at \tstar, where R3
+sits 0.067\sthree{} below its oracle and R1 0.050\sthree; each fold calibrates R3 on its validation groups alone. The
+loss is uneven (Fig.~\ref{fig:ladder}): the same two of the five folds lose in every seed, 0.063\sthree{} and
+0.079\sthree{} on average, while the other three stay within 0.020\sthree{} of zero on average. The seeds share the folds and
+the learning rate, and the design cannot separate radar-drawn from optical training maps.
+% src: seed_check.json: r3_over_r1 (gains, better 15/18/17, clusters of mean_of_seeds); seeds 43 and 44 lose 0.022 and
+% src: 0.016, mean 0.019 = 0.46 of 0.041; r3_detail (ap, oracle_iou, below_oracle, change_by_fold; oracle_change
+% src: over the mean gain = 0.36 unrounded); per-seed scores: reports/v13_r3_scores.json.gz, reports/igarss27_r3_seed{43,44}.json.gz
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=.92\columnwidth]{figures/ladder_r3.png}
+\includegraphics[width=.92\columnwidth]{figures/ladder_r3_seeds.png}
 \caption{Per activation, cross-validated: the unadapted model (R1, x) against the same model fine-tuned on the other
-folds' CEMS labels (R3, y), both at \tstar. Dashed: no change. Seed 42 only.}
+folds' CEMS labels (R3, y), both at \tstar. Points: mean of three seeds; bars: their range. Dashed: no change.}
 \label{fig:ladder}
 \end{figure}
 
@@ -274,14 +285,14 @@ activation of the primary stratum is. \todo{update the counts if a sweep runs be
 Against Copernicus emergency maps, what a Sentinel-1 model was trained on mattered more than its architecture. The
 threshold came next: a hindsight threshold per flood is worth about 0.05 IoU, and about half of it can be learned from other
 floods, if the threshold is fitted for IoU rather than for a cost that prefers false alarms. Fine-tuning on the
-reference's own labels lost 0.041 in the one seed trained. Finally, two maps of the reference agree at 0.52, so a
+reference's own labels, with our recipe, helped in none of three seeds. Finally, two maps of the reference agree at 0.52, so a
 score near 0.42 should not be read as if a perfect 1 were available.
 
 Three limits apply. The benchmark was seen during development. Its 38 activations detect only large differences.
 And the self-agreement includes real change of the flood, so it is not an upper bound on what a model can score.
-For benchmark builders, we draw three practical lessons: report the agreement of the reference beside the scores; say
-whether a threshold serves a cost or the metric; and show adaptation results for more than one seed, since here the
-verdict on R2 would have been different with either of the other two. The code, protocols, reports, frozen weights and ledger are public at
+Three practical lessons for benchmark builders: report the agreement of the reference beside the scores; say
+whether a threshold serves a cost or the metric; and show adaptation results for more than one seed, since here R2's
+verdict flips with either of the other two, and R3's loss more than doubled between seeds. The code, protocols, reports, frozen weights and ledger are public at
 \url{https://github.com/teo-clerk/floodfusion}.
 
 \section*{Acknowledgment}

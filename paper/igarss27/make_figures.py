@@ -10,6 +10,8 @@ IoU at tau* against the agreement of two Copernicus EMS delineations of the same
 Figure 2: the ladder's per-activation scores, R1 (zero-shot) against R3 (fine-tuned on Copernicus labels), from
 reports/v13_ladder.json; the count above the diagonal is checked against the report's own verdict. Its JSON also holds
 the per-activation change's median and extremes and the per-fold means, which the long paper (paper_v13.tex) cites.
+That figure stays as the preprint printed it, with seed 42. The IGARSS paper shows ``ladder_r3_seeds`` instead: the same
+plot with the mean of the training seeds 42, 43 and 44 and each activation's range over them.
 """
 
 from __future__ import annotations
@@ -61,7 +63,8 @@ def ceiling_stats(pairs: dict[str, tuple[float, float]]) -> dict[str, Any]:
             "macro_model": round(float(y.mean()), 3), "activations": sorted(pairs)}
 
 
-def fig_ceiling(out: Path) -> dict[str, Any]:
+def fig_ceiling(out: Path, stem: str = "ceiling_scatter", model: str = "v1.2 IoU") -> dict[str, Any]:
+    """Figure 1. The IGARSS paper never says "v1.2", so it takes its own copy with another y label."""
     pairs = ceiling_pairs()
     summary = ceiling_stats(pairs)
     x, y = np.array(list(pairs.values())).T
@@ -69,14 +72,14 @@ def fig_ceiling(out: Path) -> dict[str, Any]:
     ax.plot([0, 1], [0, 1], color=GREY, lw=0.7, ls="--", zorder=1)   # equal agreement (in the caption)
     ax.scatter(x, y, s=14, color=BLUE, edgecolor="white", linewidth=0.4, zorder=2)
     ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="IoU between two Copernicus EMS maps, $\\leq$ 24 h apart",
-           ylabel="v1.2 IoU at $\\tau^*$ against Copernicus EMS")
+           ylabel=f"{model} at $\\tau^*$ against Copernicus EMS")
     ax.text(0.03, 0.97, f"{summary['n']} activations\nSpearman $\\rho$ = {summary['spearman_rho']:.2f}\n"
             f"model below: {summary['model_below_ceiling']} of {summary['n']}", ha="left", va="top", fontsize=6.5)
     ax.set_aspect("equal")
-    fig.savefig(out / "ceiling_scatter.pdf", bbox_inches="tight")
-    fig.savefig(out / "ceiling_scatter.png", dpi=DPI, bbox_inches="tight")
+    fig.savefig(out / f"{stem}.pdf", bbox_inches="tight")
+    fig.savefig(out / f"{stem}.png", dpi=DPI, bbox_inches="tight")
     plt.close(fig)
-    (out / "ceiling_scatter.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (out / f"{stem}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     return summary
 
 
@@ -138,10 +141,54 @@ def fig_ladder(out: Path) -> dict[str, Any]:
     return summary
 
 
+def ladder_seed_pairs(reports: Path = REPORTS) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """``{activation: IoU per training seed}`` for R1 and for R3; seed 42 must reproduce the committed ladder report."""
+    import seed_check
+
+    from floodfusion import ladder
+
+    report = json.loads((reports / "v13_ladder.json").read_text(encoding="utf-8"))
+    v12 = ladder.load_scores(reports / "v12_cems_rebuilt_scores.json.gz")
+    r1 = {s: ladder.rung1(ladder.unit_histograms(v12, seed=f"seed{s}"), tau=seed_check.TAU) for s in seed_check.SEEDS}
+    r3 = {s: seed_check.r3_ious(s, v12, report["fold_of"])[0] for s in seed_check.SEEDS}
+    for rung, scores in (("r1", r1[42]), ("r3", r3[42])):
+        if any(abs(scores[a] - v) > 1e-9 for a, v in report[rung].items()):
+            raise ValueError(f"seed 42 of {rung} no longer matches v13_ladder.json")
+    return ({a: np.array([r1[s][a] for s in seed_check.SEEDS]) for a in sorted(r1[42])},
+            {a: np.array([r3[s][a] for s in seed_check.SEEDS]) for a in sorted(r1[42])})
+
+
+def fig_ladder_seeds(out: Path) -> dict[str, Any]:
+    r1, r3 = ladder_seed_pairs()
+    x, y = np.array(list(r1.values())), np.array(list(r3.values()))     # activations x seeds
+    change = y - x
+    summary = {"n": len(r1), "seeds": x.shape[1], "macro_r1": round(float(x.mean()), 3),
+               "macro_r3": round(float(y.mean()), 3), "r3_better_on_mean": int((change.mean(axis=1) > 0).sum()),
+               "r3_worse_in_every_seed": int((change < 0).all(axis=1).sum()),
+               "r3_better_in_every_seed": int((change > 0).all(axis=1).sum()), "activations": list(r1)}
+    mx, my = x.mean(axis=1), y.mean(axis=1)
+    fig, ax = plt.subplots(figsize=(COLUMN_IN, 2.5))
+    ax.plot([0, 1], [0, 1], color=GREY, lw=0.7, ls="--", zorder=1)   # no change (in the caption)
+    ax.errorbar(mx, my, xerr=[mx - x.min(axis=1), x.max(axis=1) - mx], yerr=[my - y.min(axis=1), y.max(axis=1) - my],
+                fmt="none", ecolor="0.7", elinewidth=0.5, zorder=1.5)
+    ax.scatter(mx, my, s=14, color=BLUE, edgecolor="white", linewidth=0.4, zorder=2)
+    ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="R1, unadapted: IoU at $\\tau^*$ against Copernicus EMS",
+           ylabel="R3, fine-tuned on CEMS labels")
+    ax.text(0.03, 0.97, f"{summary['n']} activations, mean of {summary['seeds']} seeds\n"
+            f"macro {summary['macro_r1']:.3f} $\\to$ {summary['macro_r3']:.3f}\n"
+            f"R3 better: {summary['r3_better_on_mean']} of {summary['n']}", ha="left", va="top", fontsize=6.5)
+    ax.set_aspect("equal")
+    fig.savefig(out / "ladder_r3_seeds.png", dpi=DPI, bbox_inches="tight")
+    plt.close(fig)
+    (out / "ladder_r3_seeds.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    return summary
+
+
 def main() -> None:
     _style()
     OUT.mkdir(parents=True, exist_ok=True)
-    for summary in (fig_ceiling(OUT), fig_ladder(OUT)):
+    for summary in (fig_ceiling(OUT), fig_ceiling(OUT, "ceiling_scatter_igarss", "Our model's IoU"), fig_ladder(OUT),
+                    fig_ladder_seeds(OUT)):
         print(json.dumps({k: v for k, v in summary.items() if k != "activations"}))  # noqa: T201 - the numbers plotted
 
 

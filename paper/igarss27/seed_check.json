@@ -82,6 +82,176 @@
     -0.074,
     -0.005
    ]
+  },
+  "seed43": {
+   "lower": 0.427,
+   "upper": 0.405,
+   "gain": -0.022,
+   "better": 18,
+   "n": 38,
+   "meets_rule": false,
+   "ci95_activations": [
+    -0.048,
+    0.003
+   ],
+   "ci95_clusters": [
+    -0.043,
+    0.002
+   ]
+  },
+  "seed44": {
+   "lower": 0.408,
+   "upper": 0.392,
+   "gain": -0.016,
+   "better": 17,
+   "n": 38,
+   "meets_rule": false,
+   "ci95_activations": [
+    -0.046,
+    0.012
+   ],
+   "ci95_clusters": [
+    -0.045,
+    0.013
+   ]
+  },
+  "mean_of_seeds": {
+   "lower": 0.418,
+   "upper": 0.392,
+   "gain": -0.026,
+   "better": 16,
+   "n": 38,
+   "meets_rule": false,
+   "ci95_activations": [
+    -0.055,
+    0.0
+   ],
+   "ci95_clusters": [
+    -0.052,
+    0.001
+   ]
+  }
+ },
+ "r3_detail": {
+  "seed42": {
+   "change_median": -0.014,
+   "change_by_fold": {
+    "fold0": -0.096,
+    "fold1": -0.105,
+    "fold2": 0.016,
+    "fold3": -0.01,
+    "fold4": 0.004
+   },
+   "better_by_fold": {
+    "fold0": "2 of 9",
+    "fold1": "0 of 7",
+    "fold2": "3 of 6",
+    "fold3": "5 of 8",
+    "fold4": "5 of 8"
+   },
+   "ap": [
+    0.606,
+    0.573
+   ],
+   "oracle_iou": [
+    0.468,
+    0.457
+   ],
+   "oracle_change": -0.011,
+   "below_oracle": [
+    0.048,
+    0.078
+   ]
+  },
+  "seed43": {
+   "change_median": -0.003,
+   "change_by_fold": {
+    "fold0": -0.046,
+    "fold1": -0.05,
+    "fold2": 0.008,
+    "fold3": 0.003,
+    "fold4": -0.017
+   },
+   "better_by_fold": {
+    "fold0": "2 of 9",
+    "fold1": "2 of 7",
+    "fold2": "4 of 6",
+    "fold3": "5 of 8",
+    "fold4": "5 of 8"
+   },
+   "ap": [
+    0.6,
+    0.577
+   ],
+   "oracle_iou": [
+    0.473,
+    0.461
+   ],
+   "oracle_change": -0.011,
+   "below_oracle": [
+    0.045,
+    0.056
+   ]
+  },
+  "seed44": {
+   "change_median": -0.01,
+   "change_by_fold": {
+    "fold0": -0.046,
+    "fold1": -0.083,
+    "fold2": 0.036,
+    "fold3": -0.008,
+    "fold4": 0.03
+   },
+   "better_by_fold": {
+    "fold0": "3 of 9",
+    "fold1": "0 of 7",
+    "fold2": "6 of 6",
+    "fold3": "4 of 8",
+    "fold4": "4 of 8"
+   },
+   "ap": [
+    0.589,
+    0.576
+   ],
+   "oracle_iou": [
+    0.464,
+    0.458
+   ],
+   "oracle_change": -0.006,
+   "below_oracle": [
+    0.056,
+    0.066
+   ]
+  },
+  "mean_of_seeds": {
+   "change_median": -0.014,
+   "change_by_fold": {
+    "fold0": -0.063,
+    "fold1": -0.079,
+    "fold2": 0.02,
+    "fold3": -0.005,
+    "fold4": 0.006
+   },
+   "better_by_fold": {
+    "fold0": "2 of 9",
+    "fold1": "0 of 7",
+    "fold2": "4 of 6",
+    "fold3": "5 of 8",
+    "fold4": "5 of 8"
+   },
+   "ap": [
+    0.598,
+    0.575
+   ],
+   "oracle_iou": [
+    0.468,
+    0.459
+   ],
+   "oracle_change": -0.009,
+   "below_oracle": [
+    0.05,
+    0.067
+   ]
   }
  },
  "iou_threshold_post_hoc": {
@@ -196,12 +366,22 @@
    "ap": 0.6,
    "oracle_iou": 0.473
   },
+  "r3_seed43": {
+   "ap": 0.577,
+   "oracle_iou": 0.461
+  },
   "r1_seed44": {
    "ap": 0.589,
    "oracle_iou": 0.464
+  },
+  "r3_seed44": {
+   "ap": 0.576,
+   "oracle_iou": 0.458
   }
  },
  "r3_seeds_available": [
-  42
+  42,
+  43,
+  44
  ]
 }
