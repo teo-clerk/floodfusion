@@ -47,8 +47,8 @@ A SAR--optical fusion network that scores 0.608 IoU in leave-one-event-out cross
 0.266 against the flood maps of the Copernicus Emergency Management Service (CEMS). We ask what limits this agreement,
 on 38 CEMS activations of 2023--26 drawn on non-Sentinel radar satellites, with models not trained on them. Training
 data
-matter most: trained on radar-drawn flood labels instead, the same network scores 0.407. Our best model scores 0.417, an
-adapted TerraMind 0.405, and Copernicus's Global Flood Monitoring product 0.321 on the 34 activations it covers. The
+matter most: trained on radar-drawn flood labels instead, the same network scores 0.407. Our best model scores 0.417 and an
+adapted TerraMind 0.405; Copernicus's Global Flood Monitoring product scores 0.321 on the 34 activations it covers. The
 reference is itself uncertain: consecutive CEMS delineations of the same area, 6--24\,h apart, agree at 0.520 over 34
 activations, to our knowledge the first measurement of this agreement. The threshold also matters: ours follows from a
 cost
@@ -90,7 +90,7 @@ of its results; and the blind test. It fine-tuned one training seed. This paper 
 refitted threshold, as the preprint noted, passes or fails depending on the seed; and
 (ii)~a decomposition of the threshold gap: a threshold refitted for a pixel cost against one fitted for IoU (post hoc),
 which separates the price of the cost from variation between floods.
-% src: paper/paper_v13.tex (the text of [8]): benchmark, 0.520, blind test, ladder with R3 on seed 42 only. It already
+% src: paper/paper_v13.tex (the text of [8], as public at tag v1.3.0): benchmark, 0.520, blind test, ladder with R3 on seed 42 only. It already
 % src: gives R2's gains for seeds 43 and 44 and says that its verdict depends on the seed, so (i) does not claim that as new.
 
 \begin{figure*}[t]
@@ -203,8 +203,7 @@ In leave-one-event-out cross-validation on Sen1Floods11, the fusion network scor
 Trained on that dataset and scored against CEMS, it reaches 0.266\sthree, below a physics baseline of thresholds on
 backscatter and its change (Table~\ref{tab:models}). The drop is not purely a failure to generalise: Sen1Floods11's
 labels
-mark water, drawn mostly on the Sentinel-2 image that the network also sees, while CEMS delineates flood, and only 8 of
-the 38 activations have an optical image that is at least half clear.
+mark water, drawn mostly on the Sentinel-2 image that the network also sees, while CEMS delineates flood.
 
 Trained on Kuro Siwo, the same network scores 0.407\sthree. The two training sets differ in labels, size and events, so
 this gap is not due to the labels alone. A cleaner contrast keeps the chips and changes only the label: flood labels
@@ -219,8 +218,8 @@ exclusion mask (radar shadow and layover, dense vegetation, built-up areas); mas
 count as dry, which works against GFM on this reference. Its oracle, 0.427, re-admits them, so much of its deficit lies
 in
 its mask and fixed decision rule. Its grid is also coarser (20\,m).
-% src: reports/v11_sen1floods11_table.md (row 9: 0.608; 10 events, seeds 42-44); reports/cems_benchmark_strata.md
-% src: (optical at least 50 % clear: K = 8); paper/paper_v13.tex sec:gap (labels drawn on the Sentinel-2 image), sec:gfm
+% src: reports/v11_sen1floods11_table.md (row 9: 0.608; 10 events, seeds 42-44); paper/paper_v13.tex
+% src: sec:gap (labels drawn on the Sentinel-2 image), sec:gfm
 % src: and Related work (GFM's mask, oracle, grid); DATA_CARD.md (GFM row and "Where GFM maps nothing")
 % src: reports/v12_cems_rebuilt.md; reports/cems_benchmark.md (P3: +0.059 [0.039, 0.083], 33/38; original tiles);
 % src: reports/v1_1_erratum.md (rebuilt minus original, +0.0000 to +0.0103);
