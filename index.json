@@ -7252,12 +7252,103 @@
    ],
    "tiles": 4,
    "valid_km2": 793.1661
+  },
+  {
+   "aoi": 4,
+   "aoi_name": "Ruba",
+   "bbox": [
+    22.209863,
+    56.325979,
+    23.001726,
+    56.46498
+   ],
+   "code": "EMSR926",
+   "delay_hours": 2792.1,
+   "event_date": "2026-08-21",
+   "files": [
+    "maps/EMSR926_AOI04_20260901T0450_051/t00_00/flood.geojson",
+    "maps/EMSR926_AOI04_20260901T0450_051/t00_01/flood.geojson",
+    "maps/EMSR926_AOI04_20260901T0450_051/t00_02/flood.geojson",
+    "maps/EMSR926_AOI04_20260901T0450_051/t00_03/flood.geojson"
+   ],
+   "flood_km2": 10.7861,
+   "id": "EMSR926_AOI04_20260901T0450_051",
+   "kind": "live",
+   "mapped_at": "2026-12-26T12:59:13.644379+00:00",
+   "name": "Flood in Latvia and Lithuania",
+   "orbit": 51,
+   "orbit_state": "descending",
+   "pass_time": "2026-09-01T04:50:37.831813+00:00",
+   "skipped_tiles": 0,
+   "tile_bboxes": [
+    [
+     22.209863,
+     56.325979,
+     22.409862999999998,
+     56.46498
+    ],
+    [
+     22.409862999999998,
+     56.325979,
+     22.609862999999997,
+     56.46498
+    ],
+    [
+     22.609862999999997,
+     56.325979,
+     22.809862999999996,
+     56.46498
+    ],
+    [
+     22.809863,
+     56.325979,
+     23.001726,
+     56.46498
+    ]
+   ],
+   "tiles": 4,
+   "valid_km2": 793.0325
+  },
+  {
+   "aoi": 4,
+   "aoi_name": "Ruba",
+   "bbox": [
+    22.209863,
+    56.325979,
+    23.001726,
+    56.46498
+   ],
+   "code": "EMSR926",
+   "delay_hours": 2780.9,
+   "event_date": "2026-08-21",
+   "files": [
+    "maps/EMSR926_AOI04_20260901T1603_058/t00_03/flood.geojson"
+   ],
+   "flood_km2": 0.5414,
+   "id": "EMSR926_AOI04_20260901T1603_058",
+   "kind": "live",
+   "mapped_at": "2026-12-26T12:59:13.644379+00:00",
+   "name": "Flood in Latvia and Lithuania",
+   "orbit": 58,
+   "orbit_state": "ascending",
+   "pass_time": "2026-09-01T16:03:30.128725+00:00",
+   "skipped_tiles": 3,
+   "tile_bboxes": [
+    [
+     22.809863,
+     56.325979,
+     23.001726,
+     56.46498
+    ]
+   ],
+   "tiles": 1,
+   "valid_km2": 136.0777
   }
  ],
  "pending_codes": {
   "EMSR941": "2026-12-25T13:42:16.107023+00:00"
  },
- "updated_at": "2026-12-26T05:49:34.417766+00:00",
+ "updated_at": "2026-12-26T12:59:13.644379+00:00",
  "watching": {
   "EMSR926": "2026-08-21",
   "EMSR927": "2026-08-25",
