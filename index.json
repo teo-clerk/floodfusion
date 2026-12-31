@@ -8387,12 +8387,82 @@
    ],
    "tiles": 1,
    "valid_km2": 7.6225
+  },
+  {
+   "aoi": 2,
+   "aoi_name": "Timure",
+   "bbox": [
+    85.357083,
+    28.242372,
+    85.380579,
+    28.279944
+   ],
+   "code": "EMSR927",
+   "delay_hours": 2813.9,
+   "event_date": "2026-08-25",
+   "files": [
+    "maps/EMSR927_AOI02_20260905T0018_019/t00_00/flood.geojson"
+   ],
+   "flood_km2": 0.0,
+   "id": "EMSR927_AOI02_20260905T0018_019",
+   "kind": "live",
+   "mapped_at": "2026-12-31T06:14:57.061979+00:00",
+   "name": "Flood in Nepal",
+   "orbit": 19,
+   "orbit_state": "descending",
+   "pass_time": "2026-09-05T00:18:57.330780+00:00",
+   "skipped_tiles": 0,
+   "tile_bboxes": [
+    [
+     85.357083,
+     28.242372,
+     85.380579,
+     28.279944
+    ]
+   ],
+   "tiles": 1,
+   "valid_km2": 5.3795
+  },
+  {
+   "aoi": 2,
+   "aoi_name": "Timure",
+   "bbox": [
+    85.357083,
+    28.242372,
+    85.380579,
+    28.279944
+   ],
+   "code": "EMSR927",
+   "delay_hours": 2705.9,
+   "event_date": "2026-08-25",
+   "files": [
+    "maps/EMSR927_AOI02_20260909T1221_085/t00_00/flood.geojson"
+   ],
+   "flood_km2": 0.0368,
+   "id": "EMSR927_AOI02_20260909T1221_085",
+   "kind": "live",
+   "mapped_at": "2026-12-31T06:14:57.061979+00:00",
+   "name": "Flood in Nepal",
+   "orbit": 85,
+   "orbit_state": "ascending",
+   "pass_time": "2026-09-09T12:21:54.467277+00:00",
+   "skipped_tiles": 0,
+   "tile_bboxes": [
+    [
+     85.357083,
+     28.242372,
+     85.380579,
+     28.279944
+    ]
+   ],
+   "tiles": 1,
+   "valid_km2": 7.6217
   }
  ],
  "pending_codes": {
   "EMSR941": "2026-12-25T13:42:16.107023+00:00"
  },
- "updated_at": "2026-12-30T23:37:11.294696+00:00",
+ "updated_at": "2026-12-31T06:14:57.061979+00:00",
  "watching": {
   "EMSR927": "2026-08-25",
   "EMSR933": "2026-10-01",
