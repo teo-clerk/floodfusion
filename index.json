@@ -8527,12 +8527,96 @@
    ],
    "tiles": 1,
    "valid_km2": 7.6229
+  },
+  {
+   "aoi": 3,
+   "aoi_name": "Bidur",
+   "bbox": [
+    85.09925,
+    27.856741,
+    85.192867,
+    28.009103
+   ],
+   "code": "EMSR927",
+   "delay_hours": 3011.2,
+   "event_date": "2026-08-25",
+   "files": [
+    "maps/EMSR927_AOI03_20260828T1221_085/t00_00/flood.geojson",
+    "maps/EMSR927_AOI03_20260828T1221_085/t01_00/flood.geojson"
+   ],
+   "flood_km2": 3.0728,
+   "id": "EMSR927_AOI03_20260828T1221_085",
+   "kind": "live",
+   "mapped_at": "2026-12-31T23:33:24.686773+00:00",
+   "name": "Flood in Nepal",
+   "orbit": 85,
+   "orbit_state": "ascending",
+   "pass_time": "2026-08-28T12:21:54.261291+00:00",
+   "skipped_tiles": 0,
+   "tile_bboxes": [
+    [
+     85.09925,
+     27.859103,
+     85.192867,
+     28.009103
+    ],
+    [
+     85.09925,
+     27.856741,
+     85.192867,
+     27.859103
+    ]
+   ],
+   "tiles": 2,
+   "valid_km2": 156.2724
+  },
+  {
+   "aoi": 3,
+   "aoi_name": "Bidur",
+   "bbox": [
+    85.09925,
+    27.856741,
+    85.192867,
+    28.009103
+   ],
+   "code": "EMSR927",
+   "delay_hours": 2831.2,
+   "event_date": "2026-08-25",
+   "files": [
+    "maps/EMSR927_AOI03_20260905T0018_019/t00_00/flood.geojson",
+    "maps/EMSR927_AOI03_20260905T0018_019/t01_00/flood.geojson"
+   ],
+   "flood_km2": 1.5988,
+   "id": "EMSR927_AOI03_20260905T0018_019",
+   "kind": "live",
+   "mapped_at": "2026-12-31T23:33:24.686773+00:00",
+   "name": "Flood in Nepal",
+   "orbit": 19,
+   "orbit_state": "descending",
+   "pass_time": "2026-09-05T00:18:57.330780+00:00",
+   "skipped_tiles": 0,
+   "tile_bboxes": [
+    [
+     85.09925,
+     27.859103,
+     85.192867,
+     28.009103
+    ],
+    [
+     85.09925,
+     27.856741,
+     85.192867,
+     27.859103
+    ]
+   ],
+   "tiles": 2,
+   "valid_km2": 153.3697
   }
  ],
  "pending_codes": {
   "EMSR941": "2026-12-25T13:42:16.107023+00:00"
  },
- "updated_at": "2026-12-31T14:31:24.636210+00:00",
+ "updated_at": "2026-12-31T23:33:24.686773+00:00",
  "watching": {
   "EMSR927": "2026-08-25",
   "EMSR933": "2026-10-01",
