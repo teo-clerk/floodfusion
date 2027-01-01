@@ -43,7 +43,7 @@ jobs:
       - name: Build the site from the committed reports
         # Only NumPy and Pillow are needed, at uv.lock's versions for Python 3.12; the full environment is not.
         run: uv run --no-project --with numpy==2.5.3 --with pillow==12.3.0 python scripts/build_site.py --out _site
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: _site
 
